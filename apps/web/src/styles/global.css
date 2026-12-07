@@ -160,24 +160,24 @@ html.theme-wiping::view-transition-new(root) {
   border-right: 1px solid var(--theme-border);
 }
 
-/* horizontal rules bleed past the frame rails to the viewport edges.
-   each pseudo-element is centered on its containing block and sized to the
-   viewport, so it reaches both edges without creating a horizontal scroll
-   area. the clip remains on html alone: body carries the `container` class,
-   so it is narrower than the viewport. */
-/* overflow-x: clip needs Safari 16. older WebKit gets hidden instead.
-   written as @supports rather than a hidden-then-clip declaration pair —
-   lightningcss dedupes the pair in production builds and drops the
-   fallback. pre-16 iOS also ignores root-level overflow for touch panning,
-   so mobile browsers clip on the .site-guard wrapper. its negative margin
-   cancels body's mobile padding to keep the clip box at viewport width,
-   otherwise the bleeding rules would cut at the frame rails. */
-@media (max-width: 39.99rem) {
-  .site-guard {
-    overflow-x: clip;
-    margin-inline: -0.5rem;
-    padding-inline: 0.5rem;
+/* horizontal rules stop at the frame rails. each pseudo fills its containing
+   box, and everything that owns one already spans the frame: the lists cancel
+   the page gutter with negative margins instead of bleeding to the viewport. */
+
+/* the page's inline padding (px-4 / sm:px-6), mirrored here so a rule inside
+   the padded column can still reach the rails */
+.page-content {
+  --page-gutter: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .page-content {
+    --page-gutter: 1.5rem;
   }
+}
+
+.site-guard {
+  overflow-x: clip;
 }
 
 @supports not (overflow-x: clip) {
@@ -189,9 +189,9 @@ html.theme-wiping::view-transition-new(root) {
     overflow-x: hidden;
   }
 
-  /* on these builds the frame's own borders don't paint, while the bleed
-     rules' pseudo-element borders do. so legacy browsers draw the rails
-     as pseudos too, and the dead element borders are zeroed so the lines
+  /* on these builds the frame's own borders don't paint, while the rules'
+     pseudo-element borders do. so legacy browsers draw the rails as pseudos
+     too, and the dead element borders are zeroed so the lines
      land on the same edge they occupy on modern browsers. */
   .site-frame {
     position: relative;
@@ -221,23 +221,28 @@ html.theme-wiping::view-transition-new(root) {
 
 .home-blog-list::after,
 .page-header::after,
-.site-footer::before,
 .dim-list > * + *::before,
-.blog-list > * + *::before,
-.post-nav::before {
+.blog-list > * + *::before {
   position: absolute;
-  left: 50%;
-  width: 100vw;
+  inset-inline: 0;
   border-top: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
 }
 
-.site-footer::before,
+.site-footer::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  border-top: 1px solid var(--theme-border);
+  content: '';
+  pointer-events: none;
+}
+
 .dim-list > * + *::before,
-.blog-list > * + *::before,
-.post-nav::before {
+.blog-list > * + *::before {
   top: 0;
 }
 
@@ -246,53 +251,115 @@ html.theme-wiping::view-transition-new(root) {
   bottom: 0;
 }
 
-/* the stack section sits flush against the footer (zero bottom padding),
-   so its bottom rule and the footer's top rule would land on the same
-   line. the footer's ::before draws it alone. */
-
-/* section header band: left-aligned title under a dotted separator band.
-   both the band and the rule below it bleed to the viewport edges
-   (inset-inline trick above). full-bleed lists (stack, blog) sit flush
-   under the band's bottom rule. */
-/* dotted separator band between sections */
-.home-section-head::before {
+/* post navigation sits inside the padded column below a vignette dot seam:
+   ::before pauses the frame rails across the 1.5rem break and draws the
+   full-bleed hairline where the rails resume; ::after floats the fading dots. */
+.post-nav::before {
   position: absolute;
   top: 0;
   left: 50%;
   width: 100vw;
-  height: 0.5rem;
-  border-top: 1px solid var(--theme-border);
+  height: 1.5rem;
+  transform: translateX(-50%);
+  background-color: var(--theme-bg);
   border-bottom: 1px solid var(--theme-border);
-  background-image: radial-gradient(
-    color-mix(in oklch, var(--theme-border) 65%, transparent) 1px,
-    transparent 1.25px
-  );
-  background-size: 0.5rem 0.5rem;
-  background-position: center;
   content: '';
   pointer-events: none;
+}
+
+.post-nav::after {
+  position: absolute;
+  top: 0.375rem;
+  left: 50%;
+  width: 100vw;
+  height: 0.75rem;
   transform: translateX(-50%);
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--theme-border) 85%, transparent) 1px,
+    transparent 1.25px
+  );
+  background-size: 0.375rem 0.375rem;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+/* the stack section sits flush against the footer (zero bottom padding),
+   so its bottom rule and the footer's top rule would land on the same
+   line. the footer's ::before draws it alone. */
+
+/* section header band: pauses the frame rails for both the vignette dot seam
+   and the open heading strip below it, with full-bleed rules bounding the title. */
+.home-section-head {
+  margin-inline: -1px;
+  padding-inline: calc(var(--page-gutter) + 1px);
+  background-color: var(--theme-bg);
+}
+
+.home-section-head::before {
+  position: absolute;
+  top: 0.375rem;
+  left: 50%;
+  width: 100vw;
+  height: 0.75rem;
+  transform: translateX(-50%);
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--theme-border) 85%, transparent) 1px,
+    transparent 1.25px
+  );
+  background-size: 0.375rem 0.375rem;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  content: '';
+  pointer-events: none;
 }
 
 .home-section-head::after {
   position: absolute;
+  top: 1.5rem;
   bottom: 0;
   left: 50%;
   width: 100vw;
+  transform: translateX(-50%);
   border-top: 1px solid var(--theme-border);
+  border-bottom: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .home-work-list::after {
   position: absolute;
-  left: 50%;
-  width: 100vw;
+  inset-inline: 0;
   border-top: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
   bottom: 0;
 }
 
