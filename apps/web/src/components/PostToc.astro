@@ -169,9 +169,6 @@ const sections = headings.filter((heading) => heading.depth === 2);
       });
 
       toc.addEventListener('pointerleave', (event) => {
-        // keyboard focus keeps the card open on its own
-        if (toc.contains(document.activeElement)) return;
-
         anchorAt(event.clientX, event.clientY);
 
         if (inWedge(event.clientX, event.clientY)) {
@@ -269,10 +266,12 @@ const sections = headings.filter((heading) => heading.depth === 2);
   }
 
   /* the safe triangle lives in script; :hover is only the no-JS fallback and
-     is switched off as soon as the script takes over the open state */
+     is switched off as soon as the script takes over the open state.
+     focus-visible rather than focus-within: clicking a bar focuses its anchor,
+     and that shouldn't pin the card open after the pointer walks away */
   html:not(.toc-scripted) .post-toc:hover > .post-toc-card,
   .post-toc[data-open='true'] > .post-toc-card,
-  .post-toc:focus-within > .post-toc-card {
+  .post-toc:has(:focus-visible) > .post-toc-card {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
