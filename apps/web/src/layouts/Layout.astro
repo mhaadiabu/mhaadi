@@ -163,7 +163,8 @@ const ogImage = new URL('/og-image.png', site.url);
       <button
         id='scroll-to-top'
         transition:persist='scroll-to-top'
-        class='bg-bg-secondary text-muted hover:text-primary invisible fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full p-0 opacity-0 transition-opacity duration-(--duration-fast)'
+        data-visible='false'
+        class='bg-bg-secondary text-muted hover:text-primary fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full p-0'
         aria-label='Scroll to top'
       >
         <SVG fill='currentColor' name='arrow-top' class='size-4' />
@@ -190,19 +191,22 @@ const ogImage = new URL('/og-image.png', site.url);
     const btn = document.getElementById('scroll-to-top');
     if (!btn) return;
 
+    // ignore sub-pixel and trackpad jitter so the button doesn't flicker
+    const DIRECTION_THRESHOLD = 8;
     let lastScrollY = window.scrollY;
+
+    const setVisible = (visible: boolean) => {
+      btn.dataset.visible = String(visible);
+    };
 
     const toggleVisibility = () => {
       const scrollY = window.scrollY;
+      const delta = scrollY - lastScrollY;
+      if (Math.abs(delta) < DIRECTION_THRESHOLD) return;
+
       // only show on the way up. at the end of a page the button would
       // otherwise sit on top of the post's previous/next links.
-      const scrollingUp = scrollY < lastScrollY;
-      const visible = scrollY > 300 && scrollingUp;
-
-      btn.classList.toggle('opacity-0', !visible);
-      btn.classList.toggle('invisible', !visible);
-      btn.classList.toggle('opacity-100', visible);
-      btn.classList.toggle('visible', visible);
+      setVisible(scrollY > 300 && delta < 0);
       lastScrollY = scrollY;
     };
 
@@ -211,14 +215,44 @@ const ogImage = new URL('/og-image.png', site.url);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // reset on client-side navigation, where the button persists but the
-    // new page starts at the top
-    document.addEventListener('astro:page-load', toggleVisibility);
-    toggleVisibility();
+    // the button persists across client-side navigation, so re-derive its
+    // state once the new page has restored its scroll position
+    document.addEventListener('astro:page-load', () => {
+      lastScrollY = window.scrollY;
+      setVisible(window.scrollY > 300);
+    });
+    setVisible(window.scrollY > 300);
   }
 
   setupScrollToTop();
 </script>
+
+<style>
+  /* hidden state owns the exit timing so hiding stays quick; the shown state
+     eases in slower. visibility is discrete, so it flips at the end of the
+     hide transition and at the start of the show one. */
+  #scroll-to-top {
+    opacity: 0;
+    transform: translateY(0.375rem) scale(0.96);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-quick) var(--ease-smooth-out),
+      transform var(--duration-quick) var(--ease-smooth-out),
+      visibility var(--duration-quick);
+  }
+
+  #scroll-to-top[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--duration-fast) var(--ease-smooth-out),
+      transform var(--duration-fast) var(--ease-smooth-out),
+      visibility var(--duration-fast);
+  }
+</style>
 
 <script>
   function setupSiteTooltip() {
