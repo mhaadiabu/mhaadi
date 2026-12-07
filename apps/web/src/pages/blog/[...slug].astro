@@ -49,14 +49,14 @@ const time = readingTime(post.body ?? '');
 
   {(previous || next) && (
     <nav
-      class='post-nav relative mt-14 flex w-full flex-col gap-6 pt-6 sm:flex-row sm:items-start sm:justify-between'
+      class='post-nav relative mt-14 flex w-full flex-col gap-6 pt-11 sm:flex-row sm:items-start sm:justify-between'
       aria-label='Post navigation'
-      data-page-reveal
     >
       {previous && (
         <a
           href={`/blog/${previous.id}`}
           data-astro-prefetch
+          data-page-reveal
           class='group flex max-w-sm flex-col gap-1'
         >
           <span class='text-muted flex items-center gap-1.5 font-mono text-xs'>
@@ -76,6 +76,7 @@ const time = readingTime(post.body ?? '');
         <a
           href={`/blog/${next.id}`}
           data-astro-prefetch
+          data-page-reveal
           class='group flex max-w-sm flex-col items-end gap-1 text-right sm:ml-auto'
         >
           <span class='text-muted flex items-center gap-1.5 font-mono text-xs'>

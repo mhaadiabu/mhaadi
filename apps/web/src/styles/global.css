@@ -176,6 +176,10 @@ html.theme-wiping::view-transition-new(root) {
   }
 }
 
+.site-guard {
+  overflow-x: clip;
+}
+
 @supports not (overflow-x: clip) {
   html {
     overflow-x: hidden;
@@ -217,10 +221,8 @@ html.theme-wiping::view-transition-new(root) {
 
 .home-blog-list::after,
 .page-header::after,
-.site-footer::before,
 .dim-list > * + *::before,
-.blog-list > * + *::before,
-.post-nav::before {
+.blog-list > * + *::before {
   position: absolute;
   inset-inline: 0;
   border-top: 1px solid var(--theme-border);
@@ -228,10 +230,19 @@ html.theme-wiping::view-transition-new(root) {
   pointer-events: none;
 }
 
-.site-footer::before,
+.site-footer::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  border-top: 1px solid var(--theme-border);
+  content: '';
+  pointer-events: none;
+}
+
 .dim-list > * + *::before,
-.blog-list > * + *::before,
-.post-nav::before {
+.blog-list > * + *::before {
   top: 0;
 }
 
@@ -240,42 +251,105 @@ html.theme-wiping::view-transition-new(root) {
   bottom: 0;
 }
 
-/* the post nav sits inside the page's padded column, so its rule reaches the
-   rails by the gutter the column applies */
+/* post navigation sits inside the padded column below a vignette dot seam:
+   ::before pauses the frame rails across the 1.5rem break and draws the
+   full-bleed hairline where the rails resume; ::after floats the fading dots. */
 .post-nav::before {
-  inset-inline: calc(var(--page-gutter) * -1);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1.5rem;
+  transform: translateX(-50%);
+  background-color: var(--theme-bg);
+  border-bottom: 1px solid var(--theme-border);
+  content: '';
+  pointer-events: none;
+}
+
+.post-nav::after {
+  position: absolute;
+  top: 0.375rem;
+  left: 50%;
+  width: 100vw;
+  height: 0.75rem;
+  transform: translateX(-50%);
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--theme-border) 85%, transparent) 1px,
+    transparent 1.25px
+  );
+  background-size: 0.375rem 0.375rem;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  content: '';
+  pointer-events: none;
 }
 
 /* the stack section sits flush against the footer (zero bottom padding),
    so its bottom rule and the footer's top rule would land on the same
    line. the footer's ::before draws it alone. */
 
-/* section header band: left-aligned title under a dotted separator band.
-   both the band and the rule below it cut at the rails like every other rule,
-   and the lists below sit flush under the band's bottom rule. */
-/* dotted separator band between sections */
+/* section header band: pauses the frame rails for both the vignette dot seam
+   and the open heading strip below it, with full-bleed rules bounding the title. */
+.home-section-head {
+  margin-inline: -1px;
+  padding-inline: calc(var(--page-gutter) + 1px);
+  background-color: var(--theme-bg);
+}
+
 .home-section-head::before {
   position: absolute;
-  top: 0;
-  inset-inline: 0;
-  height: 0.5rem;
-  border-top: 1px solid var(--theme-border);
-  border-bottom: 1px solid var(--theme-border);
+  top: 0.375rem;
+  left: 50%;
+  width: 100vw;
+  height: 0.75rem;
+  transform: translateX(-50%);
   background-image: radial-gradient(
-    color-mix(in oklch, var(--theme-border) 65%, transparent) 1px,
+    color-mix(in oklch, var(--theme-border) 85%, transparent) 1px,
     transparent 1.25px
   );
-  background-size: 0.5rem 0.5rem;
+  background-size: 0.375rem 0.375rem;
   background-position: center;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
   content: '';
   pointer-events: none;
 }
 
 .home-section-head::after {
   position: absolute;
+  top: 1.5rem;
   bottom: 0;
-  inset-inline: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   border-top: 1px solid var(--theme-border);
+  border-bottom: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
 }
