@@ -160,23 +160,19 @@ html.theme-wiping::view-transition-new(root) {
   border-right: 1px solid var(--theme-border);
 }
 
-/* horizontal rules bleed past the frame rails to the viewport edges.
-   each pseudo-element is centered on its containing block and sized to the
-   viewport, so it reaches both edges without creating a horizontal scroll
-   area. the clip remains on html alone: body carries the `container` class,
-   so it is narrower than the viewport. */
-/* overflow-x: clip needs Safari 16. older WebKit gets hidden instead.
-   written as @supports rather than a hidden-then-clip declaration pair —
-   lightningcss dedupes the pair in production builds and drops the
-   fallback. pre-16 iOS also ignores root-level overflow for touch panning,
-   so mobile browsers clip on the .site-guard wrapper. its negative margin
-   cancels body's mobile padding to keep the clip box at viewport width,
-   otherwise the bleeding rules would cut at the frame rails. */
-@media (max-width: 39.99rem) {
-  .site-guard {
-    overflow-x: clip;
-    margin-inline: -0.5rem;
-    padding-inline: 0.5rem;
+/* horizontal rules stop at the frame rails. each pseudo fills its containing
+   box, and everything that owns one already spans the frame: the lists cancel
+   the page gutter with negative margins instead of bleeding to the viewport. */
+
+/* the page's inline padding (px-4 / sm:px-6), mirrored here so a rule inside
+   the padded column can still reach the rails */
+.page-content {
+  --page-gutter: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .page-content {
+    --page-gutter: 1.5rem;
   }
 }
 
@@ -189,9 +185,9 @@ html.theme-wiping::view-transition-new(root) {
     overflow-x: hidden;
   }
 
-  /* on these builds the frame's own borders don't paint, while the bleed
-     rules' pseudo-element borders do. so legacy browsers draw the rails
-     as pseudos too, and the dead element borders are zeroed so the lines
+  /* on these builds the frame's own borders don't paint, while the rules'
+     pseudo-element borders do. so legacy browsers draw the rails as pseudos
+     too, and the dead element borders are zeroed so the lines
      land on the same edge they occupy on modern browsers. */
   .site-frame {
     position: relative;
@@ -226,12 +222,10 @@ html.theme-wiping::view-transition-new(root) {
 .blog-list > * + *::before,
 .post-nav::before {
   position: absolute;
-  left: 50%;
-  width: 100vw;
+  inset-inline: 0;
   border-top: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .site-footer::before,
@@ -246,20 +240,24 @@ html.theme-wiping::view-transition-new(root) {
   bottom: 0;
 }
 
+/* the post nav sits inside the page's padded column, so its rule reaches the
+   rails by the gutter the column applies */
+.post-nav::before {
+  inset-inline: calc(var(--page-gutter) * -1);
+}
+
 /* the stack section sits flush against the footer (zero bottom padding),
    so its bottom rule and the footer's top rule would land on the same
    line. the footer's ::before draws it alone. */
 
 /* section header band: left-aligned title under a dotted separator band.
-   both the band and the rule below it bleed to the viewport edges
-   (inset-inline trick above). full-bleed lists (stack, blog) sit flush
-   under the band's bottom rule. */
+   both the band and the rule below it cut at the rails like every other rule,
+   and the lists below sit flush under the band's bottom rule. */
 /* dotted separator band between sections */
 .home-section-head::before {
   position: absolute;
   top: 0;
-  left: 50%;
-  width: 100vw;
+  inset-inline: 0;
   height: 0.5rem;
   border-top: 1px solid var(--theme-border);
   border-bottom: 1px solid var(--theme-border);
@@ -271,28 +269,23 @@ html.theme-wiping::view-transition-new(root) {
   background-position: center;
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .home-section-head::after {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  width: 100vw;
+  inset-inline: 0;
   border-top: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .home-work-list::after {
   position: absolute;
-  left: 50%;
-  width: 100vw;
+  inset-inline: 0;
   border-top: 1px solid var(--theme-border);
   content: '';
   pointer-events: none;
-  transform: translateX(-50%);
   bottom: 0;
 }
 
