@@ -3,16 +3,26 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../utils/formatDate';
 import { readingTime } from '../../utils/readingTime';
+import SVG from '@mhaadi/svg/astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
+  // oldest to newest, so each post's neighbours are the ones before and after
+  // it in time — `previous` reads older, `next` reads newer.
+  const posts = (await getCollection('blog')).sort(
+    (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+  );
+
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      previous: posts[index - 1] ?? null,
+      next: posts[index + 1] ?? null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
 // auto reading time from body — stops hand-maintaining frontmatter `time`
 const time = readingTime(post.body ?? '');
@@ -33,6 +43,53 @@ const time = readingTime(post.body ?? '');
   <article class='blog-post flex flex-col gap-4'>
     <Content />
   </article>
+
+  {(previous || next) && (
+    <nav
+      class='post-nav relative mt-14 flex w-full flex-col gap-6 pt-6 pb-10 sm:flex-row sm:items-start sm:justify-between'
+      aria-label='Post navigation'
+      data-page-reveal
+    >
+      {previous && (
+        <a
+          href={`/blog/${previous.id}`}
+          data-astro-prefetch
+          class='group flex max-w-sm flex-col gap-1'
+        >
+          <span class='text-muted flex items-center gap-1.5 font-mono text-xs'>
+            <SVG
+              fill='currentColor'
+              name='arrow-left'
+              class='size-3 shrink-0 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover:-translate-x-0.5'
+            />
+            previous
+          </span>
+          <span class='text-secondary group-hover:text-primary text-base leading-snug transition-colors duration-[var(--duration-fast)]'>
+            {previous.data.title}
+          </span>
+        </a>
+      )}
+      {next && (
+        <a
+          href={`/blog/${next.id}`}
+          data-astro-prefetch
+          class='group flex max-w-sm flex-col gap-1 sm:ml-auto sm:items-end sm:text-right'
+        >
+          <span class='text-muted flex items-center gap-1.5 font-mono text-xs'>
+            next
+            <SVG
+              fill='currentColor'
+              name='arrow-right'
+              class='size-3 shrink-0 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover:translate-x-0.5'
+            />
+          </span>
+          <span class='text-secondary group-hover:text-primary text-base leading-snug transition-colors duration-[var(--duration-fast)]'>
+            {next.data.title}
+          </span>
+        </a>
+      )}
+    </nav>
+  )}
 </Layout>
 
 <style is:global>

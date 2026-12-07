@@ -215,7 +215,8 @@ html.theme-wiping::view-transition-new(root) {
 .page-header::after,
 .site-footer::before,
 .dim-list > * + *::before,
-.blog-list > * + *::before {
+.blog-list > * + *::before,
+.post-nav::before {
   position: absolute;
   left: 50%;
   width: 100vw;
@@ -227,7 +228,8 @@ html.theme-wiping::view-transition-new(root) {
 
 .site-footer::before,
 .dim-list > * + *::before,
-.blog-list > * + *::before {
+.blog-list > * + *::before,
+.post-nav::before {
   top: 0;
 }
 
