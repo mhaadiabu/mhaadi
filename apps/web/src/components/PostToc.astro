@@ -7,11 +7,6 @@ interface Props {
 
 const { headings } = Astro.props;
 const sections = headings.filter((heading) => heading.depth === 2);
-
-// bars read as redacted titles: widths are relative to the longest title in
-// this post so the rail always spans 8–20px instead of drifting with word count
-const longest = Math.max(1, ...sections.map((section) => section.text.length));
-const barWidth = (text: string) => Math.round(8 + 12 * (text.length / longest));
 ---
 
 {sections.length > 1 && (
@@ -27,10 +22,7 @@ const barWidth = (text: string) => Math.round(8 + 12 * (text.length / longest));
             data-toc-id={heading.slug}
             class='post-toc-bar-link'
           >
-            <span
-              class='post-toc-bar'
-              style={`width: ${barWidth(heading.text)}px`}
-            />
+            <span class='post-toc-bar' />
             <span class='sr-only'>{heading.text}</span>
           </a>
         </li>
@@ -94,10 +86,111 @@ const barWidth = (text: string) => Math.round(8 + 12 * (text.length / longest));
       });
     };
 
+    // The card can't be reached by a straight horizontal hover: the rail's box
+    // ends before the card starts, so crossing that gap drops :hover. Instead of
+    // pinning a fake hover area between them, hold the card open while the
+    // pointer stays inside the wedge it traces from the point it left the rail
+    // to the card's near edge. That's a safe triangle (kamens, 2017): tolerance
+    // for an arc, not a straight line.
+    const attachCard = () => {
+      const toc = document.querySelector<HTMLElement>('.post-toc');
+      if (!toc || toc.dataset.cardReady) return;
+
+      const card = toc.querySelector<HTMLElement>('.post-toc-card');
+      if (!card) return;
+
+      toc.dataset.cardReady = 'true';
+      toc.dataset.open = 'false';
+
+      // the script owns the open state from here on; CSS keeps :hover only as a
+      // no-JS fallback, which this class switches off
+      document.documentElement.classList.add('toc-scripted');
+
+      let anchorX = 0;
+      let anchorY = 0;
+
+      const cross = (
+        ax: number,
+        ay: number,
+        bx: number,
+        by: number,
+        px: number,
+        py: number,
+      ) => (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+
+      const inWedge = (x: number, y: number) => {
+        // visibility: hidden still has layout, so the rect is always real
+        const { top, bottom, left } = card.getBoundingClientRect();
+        const near = [left, top];
+        const far = [left, bottom];
+
+        // a point inside the triangle is on the same side of all three edges
+        const edges = [
+          cross(anchorX, anchorY, near[0], near[1], x, y),
+          cross(near[0], near[1], far[0], far[1], x, y),
+          cross(far[0], far[1], anchorX, anchorY, x, y),
+        ];
+
+        return !(
+          edges.some((edge) => edge < 0) && edges.some((edge) => edge > 0)
+        );
+      };
+
+      const stopWatching = () => {
+        document.removeEventListener('pointermove', watch);
+      };
+
+      const close = () => {
+        stopWatching();
+        toc.dataset.open = 'false';
+      };
+
+      const watch = (event: PointerEvent) => {
+        if (inWedge(event.clientX, event.clientY)) return;
+        close();
+      };
+
+      // the apex sits on the rail whatever the pointer was over, so travelling
+      // back from the card to the rail stays inside the wedge instead of
+      // collapsing it into the card's own edge
+      const anchorAt = (x: number, y: number) => {
+        anchorX = Math.min(x, toc.getBoundingClientRect().right);
+        anchorY = y;
+      };
+
+      toc.addEventListener('pointerenter', (event) => {
+        stopWatching();
+        anchorAt(event.clientX, event.clientY);
+        toc.dataset.open = 'true';
+      });
+
+      toc.addEventListener('pointermove', (event) => {
+        anchorAt(event.clientX, event.clientY);
+      });
+
+      toc.addEventListener('pointerleave', (event) => {
+        // keyboard focus keeps the card open on its own
+        if (toc.contains(document.activeElement)) return;
+
+        anchorAt(event.clientX, event.clientY);
+
+        if (inWedge(event.clientX, event.clientY)) {
+          document.addEventListener('pointermove', watch, { passive: true });
+        } else {
+          close();
+        }
+      });
+    };
+
+    const boot = () => {
+      update();
+      attachCard();
+    };
+
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
-    document.addEventListener('astro:page-load', update);
-    update();
+    document.addEventListener('astro:page-load', boot);
+    boot();
   }
 </script>
 
@@ -129,6 +222,7 @@ const barWidth = (text: string) => Math.round(8 + 12 * (text.length / longest));
 
   .post-toc-bar {
     display: block;
+    width: 1rem;
     height: 0.125rem;
     border-radius: 999px;
     background: var(--theme-border);
@@ -166,17 +260,10 @@ const barWidth = (text: string) => Math.round(8 + 12 * (text.length / longest));
       visibility var(--duration-quick);
   }
 
-  /* bridges the gap so moving onto the card doesn't drop the hover */
-  .post-toc-card::before {
-    position: absolute;
-    top: 0;
-    right: 100%;
-    bottom: 0;
-    width: 0.5rem;
-    content: '';
-  }
-
-  .post-toc:hover > .post-toc-card,
+  /* the safe triangle lives in script; :hover is only the no-JS fallback and
+     is switched off as soon as the script takes over the open state */
+  html:not(.toc-scripted) .post-toc:hover > .post-toc-card,
+  .post-toc[data-open='true'] > .post-toc-card,
   .post-toc:focus-within > .post-toc-card {
     opacity: 1;
     visibility: visible;
