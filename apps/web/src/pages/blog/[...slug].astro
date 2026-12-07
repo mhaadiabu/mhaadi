@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PostToc from '../../components/PostToc.astro';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../utils/formatDate';
 import { readingTime } from '../../utils/readingTime';
@@ -23,7 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { post, previous, next } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 // auto reading time from body — stops hand-maintaining frontmatter `time`
 const time = readingTime(post.body ?? '');
 ---
@@ -43,6 +44,8 @@ const time = readingTime(post.body ?? '');
   <article class='blog-post flex flex-col gap-4'>
     <Content />
   </article>
+
+  <PostToc headings={headings} />
 
   {(previous || next) && (
     <nav
