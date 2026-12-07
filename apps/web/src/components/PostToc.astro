@@ -212,6 +212,14 @@ const sections = headings.filter((heading) => heading.depth === 2);
     list-style: none;
   }
 
+  /* typeset gives every li a 0.5em top margin and a 0.4em indent. resetting
+     the list boxes doesn't touch them, so without this the rail repeats every
+     ~17.5px instead of 10px and both lists sit right of where they should */
+  .post-toc li {
+    margin: 0;
+    padding: 0;
+  }
+
   /* the padding is the rhythm: 2px bar + 8px of padding gives a 10px pitch,
      and it keeps a sane 10px-tall click target per bar */
   .post-toc-bar-link {
