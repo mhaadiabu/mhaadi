@@ -163,10 +163,32 @@ const ogImage = new URL('/og-image.png', site.url);
       <button
         id='scroll-to-top'
         transition:persist='scroll-to-top'
-        class='bg-bg-secondary text-muted hover:text-primary invisible fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full p-0 opacity-0 transition-opacity duration-(--duration-fast)'
+        data-visible='false'
+        class='bg-bg-secondary text-muted hover:text-primary fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full p-0'
         aria-label='Scroll to top'
       >
         <SVG fill='currentColor' name='arrow-top' class='size-4' />
+        <svg
+          class='scroll-orbit'
+          viewBox='0 0 56 56'
+          aria-hidden='true'
+          focusable='false'
+        >
+          <circle
+            class='scroll-orbit-track'
+            cx='28'
+            cy='28'
+            r='27'
+            pathLength='100'
+          />
+          <circle
+            class='scroll-orbit-fill'
+            cx='28'
+            cy='28'
+            r='27'
+            pathLength='100'
+          />
+        </svg>
       </button>
 
       <div
@@ -184,29 +206,128 @@ const ogImage = new URL('/og-image.png', site.url);
 
 <script>
   function setupScrollToTop() {
+    if (document.documentElement.dataset.scrollToTopReady) return;
+    document.documentElement.dataset.scrollToTopReady = 'true';
+
     const btn = document.getElementById('scroll-to-top');
     if (!btn) return;
 
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        btn.classList.remove('opacity-0', 'invisible');
-        btn.classList.add('opacity-100', 'visible');
-      } else {
-        btn.classList.remove('opacity-100', 'visible');
-        btn.classList.add('opacity-0', 'invisible');
-      }
+    // ignore sub-pixel and trackpad jitter so the button doesn't flicker
+    const DIRECTION_THRESHOLD = 8;
+    // from here up the button sits in the gutter, clear of the text column
+    const desktopQuery = window.matchMedia('(min-width: 64rem)');
+    let lastScrollY = window.scrollY;
+
+    const setVisible = (visible: boolean) => {
+      btn.dataset.visible = String(visible);
     };
 
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    const toggleVisibility = (force = false) => {
+      const scrollY = window.scrollY;
+      const delta = scrollY - lastScrollY;
+      if (!force && Math.abs(delta) < DIRECTION_THRESHOLD) return;
+
+      // desktop can keep the button put (and with it the progress orbit)
+      // because it never covers the article; narrow screens reveal it only
+      // on the way up, where it would otherwise sit on the next links.
+      setVisible(scrollY > 300 && (desktopQuery.matches || delta < 0));
+      lastScrollY = scrollY;
+    };
+
+    window.addEventListener('scroll', () => toggleVisibility(), {
+      passive: true,
+    });
+    // crossing the breakpoint should re-evaluate without waiting for a scroll
+    desktopQuery.addEventListener('change', () => toggleVisibility(true));
     btn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    toggleVisibility();
+    // the button persists across client-side navigation, so re-derive its
+    // state once the new page has restored its scroll position
+    document.addEventListener('astro:page-load', () => {
+      lastScrollY = window.scrollY;
+      setVisible(window.scrollY > 300);
+    });
+    setVisible(window.scrollY > 300);
   }
 
   setupScrollToTop();
 </script>
+
+<style>
+  /* hidden state owns the exit timing so hiding stays quick; the shown state
+     eases in slower. visibility is discrete, so it flips at the end of the
+     hide transition and at the start of the show one. */
+  #scroll-to-top {
+    opacity: 0;
+    transform: translateY(0.375rem) scale(0.96);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-quick) var(--ease-smooth-out),
+      transform var(--duration-quick) var(--ease-smooth-out),
+      visibility var(--duration-quick);
+  }
+
+  #scroll-to-top[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--duration-fast) var(--ease-smooth-out),
+      transform var(--duration-fast) var(--ease-smooth-out),
+      visibility var(--duration-fast);
+  }
+
+  /* Reading progress, zero JS: the arc runs off the document's scroll
+     timeline, so 0% is the top of the page and 100% the bottom. Rotated a
+     quarter turn so the orbit starts at twelve o'clock. */
+  .scroll-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+
+  .scroll-orbit-track,
+  .scroll-orbit-fill {
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .scroll-orbit-track {
+    stroke: var(--theme-border);
+  }
+
+  .scroll-orbit-fill {
+    stroke: var(--theme-secondary);
+    stroke-dasharray: 100;
+    /* one unit past the path so the round cap doesn't leave a dot at 0% */
+    stroke-dashoffset: 101;
+    stroke-linecap: round;
+    animation: scroll-orbit-progress linear both;
+    animation-duration: 1ms;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes scroll-orbit-progress {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* older engines keep the button, just without progress around it */
+  @supports not (animation-timeline: scroll()) {
+    .scroll-orbit {
+      display: none;
+    }
+  }
+</style>
 
 <script>
   function setupSiteTooltip() {
