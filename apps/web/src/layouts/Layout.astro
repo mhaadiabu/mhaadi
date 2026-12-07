@@ -184,17 +184,26 @@ const ogImage = new URL('/og-image.png', site.url);
 
 <script>
   function setupScrollToTop() {
+    if (document.documentElement.dataset.scrollToTopReady) return;
+    document.documentElement.dataset.scrollToTopReady = 'true';
+
     const btn = document.getElementById('scroll-to-top');
     if (!btn) return;
 
+    let lastScrollY = window.scrollY;
+
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        btn.classList.remove('opacity-0', 'invisible');
-        btn.classList.add('opacity-100', 'visible');
-      } else {
-        btn.classList.remove('opacity-100', 'visible');
-        btn.classList.add('opacity-0', 'invisible');
-      }
+      const scrollY = window.scrollY;
+      // only show on the way up. at the end of a page the button would
+      // otherwise sit on top of the post's previous/next links.
+      const scrollingUp = scrollY < lastScrollY;
+      const visible = scrollY > 300 && scrollingUp;
+
+      btn.classList.toggle('opacity-0', !visible);
+      btn.classList.toggle('invisible', !visible);
+      btn.classList.toggle('opacity-100', visible);
+      btn.classList.toggle('visible', visible);
+      lastScrollY = scrollY;
     };
 
     window.addEventListener('scroll', toggleVisibility, { passive: true });
@@ -202,6 +211,9 @@ const ogImage = new URL('/og-image.png', site.url);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    // reset on client-side navigation, where the button persists but the
+    // new page starts at the top
+    document.addEventListener('astro:page-load', toggleVisibility);
     toggleVisibility();
   }
 
