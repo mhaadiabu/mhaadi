@@ -217,6 +217,8 @@ const ogImage = new URL('/og-image.png', site.url);
     // from here up the button sits in the gutter, clear of the text column
     const desktopQuery = window.matchMedia('(min-width: 64rem)');
     let lastScrollY = window.scrollY;
+    let postNavVisible = false;
+    let postNavObserver: IntersectionObserver | undefined;
 
     const setVisible = (visible: boolean) => {
       btn.dataset.visible = String(visible);
@@ -228,10 +230,31 @@ const ogImage = new URL('/og-image.png', site.url);
       if (!force && Math.abs(delta) < DIRECTION_THRESHOLD) return;
 
       // desktop can keep the button put (and with it the progress orbit)
-      // because it never covers the article; narrow screens reveal it only
-      // on the way up, where it would otherwise sit on the next links.
-      setVisible(scrollY > 300 && (desktopQuery.matches || delta < 0));
+      // because it never covers the article. narrow screens reveal it only
+      // on the way up, and never while the post nav is on screen — there it
+      // would sit over the next link and steal the tap.
+      const coveredByPostNav = postNavVisible && !desktopQuery.matches;
+      setVisible(
+        scrollY > 300 &&
+          !coveredByPostNav &&
+          (desktopQuery.matches || delta < 0),
+      );
       lastScrollY = scrollY;
+    };
+
+    // the nav node is replaced on every client-side navigation, so re-observe
+    const observePostNav = () => {
+      postNavObserver?.disconnect();
+      postNavVisible = false;
+
+      const postNav = document.querySelector('.post-nav');
+      if (!postNav) return;
+
+      postNavObserver = new IntersectionObserver(([entry]) => {
+        postNavVisible = entry.isIntersecting;
+        toggleVisibility(true);
+      });
+      postNavObserver.observe(postNav);
     };
 
     window.addEventListener('scroll', () => toggleVisibility(), {
@@ -247,8 +270,10 @@ const ogImage = new URL('/og-image.png', site.url);
     // state once the new page has restored its scroll position
     document.addEventListener('astro:page-load', () => {
       lastScrollY = window.scrollY;
+      observePostNav();
       setVisible(window.scrollY > 300);
     });
+    observePostNav();
     setVisible(window.scrollY > 300);
   }
 
