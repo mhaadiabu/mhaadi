@@ -176,7 +176,8 @@ html.theme-wiping::view-transition-new(root) {
   }
 }
 
-.site-guard {
+html,
+body {
   overflow-x: clip;
 }
 
