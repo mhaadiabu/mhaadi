@@ -135,6 +135,14 @@
   --theme-border: oklch(0.269 0 0);
   --theme-muted: oklch(0.62 0 0);
 }
+/* in-page anchors (the post toc) glide instead of jumping; the
+   prefers-reduced-motion block below forces this back to auto */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @view-transition {
   navigation: auto;
 }
