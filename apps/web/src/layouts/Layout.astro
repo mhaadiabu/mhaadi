@@ -214,24 +214,31 @@ const ogImage = new URL('/og-image.png', site.url);
 
     // ignore sub-pixel and trackpad jitter so the button doesn't flicker
     const DIRECTION_THRESHOLD = 8;
+    // from here up the button sits in the gutter, clear of the text column
+    const desktopQuery = window.matchMedia('(min-width: 64rem)');
     let lastScrollY = window.scrollY;
 
     const setVisible = (visible: boolean) => {
       btn.dataset.visible = String(visible);
     };
 
-    const toggleVisibility = () => {
+    const toggleVisibility = (force = false) => {
       const scrollY = window.scrollY;
       const delta = scrollY - lastScrollY;
-      if (Math.abs(delta) < DIRECTION_THRESHOLD) return;
+      if (!force && Math.abs(delta) < DIRECTION_THRESHOLD) return;
 
-      // only show on the way up. at the end of a page the button would
-      // otherwise sit on top of the post's previous/next links.
-      setVisible(scrollY > 300 && delta < 0);
+      // desktop can keep the button put (and with it the progress orbit)
+      // because it never covers the article; narrow screens reveal it only
+      // on the way up, where it would otherwise sit on the next links.
+      setVisible(scrollY > 300 && (desktopQuery.matches || delta < 0));
       lastScrollY = scrollY;
     };
 
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    window.addEventListener('scroll', () => toggleVisibility(), {
+      passive: true,
+    });
+    // crossing the breakpoint should re-evaluate without waiting for a scroll
+    desktopQuery.addEventListener('change', () => toggleVisibility(true));
     btn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
