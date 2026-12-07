@@ -168,6 +168,27 @@ const ogImage = new URL('/og-image.png', site.url);
         aria-label='Scroll to top'
       >
         <SVG fill='currentColor' name='arrow-top' class='size-4' />
+        <svg
+          class='scroll-orbit'
+          viewBox='0 0 56 56'
+          aria-hidden='true'
+          focusable='false'
+        >
+          <circle
+            class='scroll-orbit-track'
+            cx='28'
+            cy='28'
+            r='27'
+            pathLength='100'
+          />
+          <circle
+            class='scroll-orbit-fill'
+            cx='28'
+            cy='28'
+            r='27'
+            pathLength='100'
+          />
+        </svg>
       </button>
 
       <div
@@ -251,6 +272,53 @@ const ogImage = new URL('/og-image.png', site.url);
       opacity var(--duration-fast) var(--ease-smooth-out),
       transform var(--duration-fast) var(--ease-smooth-out),
       visibility var(--duration-fast);
+  }
+
+  /* Reading progress, zero JS: the arc runs off the document's scroll
+     timeline, so 0% is the top of the page and 100% the bottom. Rotated a
+     quarter turn so the orbit starts at twelve o'clock. */
+  .scroll-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+
+  .scroll-orbit-track,
+  .scroll-orbit-fill {
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .scroll-orbit-track {
+    stroke: var(--theme-border);
+  }
+
+  .scroll-orbit-fill {
+    stroke: var(--theme-secondary);
+    stroke-dasharray: 100;
+    /* one unit past the path so the round cap doesn't leave a dot at 0% */
+    stroke-dashoffset: 101;
+    stroke-linecap: round;
+    animation: scroll-orbit-progress linear both;
+    animation-duration: 1ms;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes scroll-orbit-progress {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* older engines keep the button, just without progress around it */
+  @supports not (animation-timeline: scroll()) {
+    .scroll-orbit {
+      display: none;
+    }
   }
 </style>
 
