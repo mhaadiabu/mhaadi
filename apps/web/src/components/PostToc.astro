@@ -1,0 +1,314 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+{sections.length > 1 && (
+  <nav
+    class='post-toc hidden lg:block lg:left-[calc(50%_-_28rem)] 2xl:left-[calc(50%_-_36rem)]'
+    aria-label='table of contents'
+  >
+    <ul class='post-toc-rail'>
+      {sections.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.slug}`}
+            data-toc-id={heading.slug}
+            class='post-toc-bar-link'
+          >
+            <span class='post-toc-bar' />
+            <span class='sr-only'>{heading.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class='post-toc-card'>
+      <ol class='post-toc-list'>
+        {sections.map((heading) => (
+          <li>
+            <a href={`#${heading.slug}`} data-toc-id={heading.slug}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+)}
+
+<script>
+  // one listener for the whole session; the toc node is replaced per navigation
+  if (!document.documentElement.dataset.postTocReady) {
+    document.documentElement.dataset.postTocReady = 'true';
+
+    let frame = 0;
+
+    const update = () => {
+      const toc = document.querySelector<HTMLElement>('.post-toc');
+      if (!toc) return;
+
+      const ids = Array.from(
+        new Set(
+          Array.from(
+            toc.querySelectorAll<HTMLElement>('[data-toc-id]'),
+            (el) => el.dataset.tocId,
+          ),
+        ),
+      ).filter((id): id is string => Boolean(id));
+
+      // a heading counts as current once it crosses a quarter of the viewport
+      const line = window.innerHeight * 0.25;
+      let current: string | null = null;
+
+      for (const id of ids) {
+        const heading = document.getElementById(id);
+        if (heading && heading.getBoundingClientRect().top <= line) {
+          current = id;
+        }
+      }
+
+      toc.querySelectorAll<HTMLElement>('[data-toc-id]').forEach((el) => {
+        el.setAttribute('aria-current', String(el.dataset.tocId === current));
+      });
+    };
+
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+
+    // The card can't be reached by a straight horizontal hover: the rail's box
+    // ends before the card starts, so crossing that gap drops :hover. Instead of
+    // pinning a fake hover area between them, hold the card open while the
+    // pointer stays inside the wedge it traces from the point it left the rail
+    // to the card's near edge. That's a safe triangle (kamens, 2017): tolerance
+    // for an arc, not a straight line.
+    const attachCard = () => {
+      const toc = document.querySelector<HTMLElement>('.post-toc');
+      if (!toc || toc.dataset.cardReady) return;
+
+      const card = toc.querySelector<HTMLElement>('.post-toc-card');
+      if (!card) return;
+
+      toc.dataset.cardReady = 'true';
+      toc.dataset.open = 'false';
+
+      // the script owns the open state from here on; CSS keeps :hover only as a
+      // no-JS fallback, which this class switches off
+      document.documentElement.classList.add('toc-scripted');
+
+      let anchorX = 0;
+      let anchorY = 0;
+
+      const cross = (
+        ax: number,
+        ay: number,
+        bx: number,
+        by: number,
+        px: number,
+        py: number,
+      ) => (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+
+      const inWedge = (x: number, y: number) => {
+        // visibility: hidden still has layout, so the rect is always real
+        const { top, bottom, left } = card.getBoundingClientRect();
+        const near = [left, top];
+        const far = [left, bottom];
+
+        // a point inside the triangle is on the same side of all three edges
+        const edges = [
+          cross(anchorX, anchorY, near[0], near[1], x, y),
+          cross(near[0], near[1], far[0], far[1], x, y),
+          cross(far[0], far[1], anchorX, anchorY, x, y),
+        ];
+
+        return !(
+          edges.some((edge) => edge < 0) && edges.some((edge) => edge > 0)
+        );
+      };
+
+      const stopWatching = () => {
+        document.removeEventListener('pointermove', watch);
+      };
+
+      const close = () => {
+        stopWatching();
+        toc.dataset.open = 'false';
+      };
+
+      const watch = (event: PointerEvent) => {
+        if (inWedge(event.clientX, event.clientY)) return;
+        close();
+      };
+
+      // the apex sits on the rail whatever the pointer was over, so travelling
+      // back from the card to the rail stays inside the wedge instead of
+      // collapsing it into the card's own edge
+      const anchorAt = (x: number, y: number) => {
+        anchorX = Math.min(x, toc.getBoundingClientRect().right);
+        anchorY = y;
+      };
+
+      toc.addEventListener('pointerenter', (event) => {
+        stopWatching();
+        anchorAt(event.clientX, event.clientY);
+        toc.dataset.open = 'true';
+      });
+
+      toc.addEventListener('pointermove', (event) => {
+        anchorAt(event.clientX, event.clientY);
+      });
+
+      toc.addEventListener('pointerleave', (event) => {
+        anchorAt(event.clientX, event.clientY);
+
+        if (inWedge(event.clientX, event.clientY)) {
+          document.addEventListener('pointermove', watch, { passive: true });
+        } else {
+          close();
+        }
+      });
+    };
+
+    const boot = () => {
+      update();
+      attachCard();
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    document.addEventListener('astro:page-load', boot);
+    boot();
+  }
+</script>
+
+<style>
+  .post-toc {
+    position: fixed;
+    top: 50%;
+    /* horizontal offset lives on the element as utilities: 28rem from the
+       viewport centre at lg, 36rem once the frame widens at 2xl */
+    z-index: 30;
+    transform: translateY(-50%);
+  }
+
+  .post-toc-rail {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.375rem;
+    list-style: none;
+  }
+
+  /* typeset gives every li a 0.5em top margin and a 0.4em indent. resetting
+     the list boxes doesn't touch them, so without this the rail repeats every
+     ~17.5px instead of 10px and both lists sit right of where they should */
+  .post-toc li {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* the padding is the rhythm: 2px bar + 8px of padding gives a 10px pitch,
+     and it keeps a sane 10px-tall click target per bar */
+  .post-toc-bar-link {
+    display: flex;
+    align-items: center;
+    padding-block: 0.25rem;
+  }
+
+  .post-toc-bar {
+    display: block;
+    width: 1rem;
+    height: 0.125rem;
+    border-radius: 999px;
+    background: var(--theme-border);
+    transition: background-color var(--duration-fast) var(--ease-smooth-out);
+  }
+
+  .post-toc-bar-link:hover .post-toc-bar {
+    background: var(--theme-muted);
+  }
+
+  .post-toc-bar-link[aria-current='true'] .post-toc-bar {
+    background: var(--theme-primary);
+  }
+
+  .post-toc-card {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.5rem);
+    width: 15rem;
+    max-height: min(70vh, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.375rem;
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-lg);
+    background: var(--theme-bg-secondary);
+    box-shadow: 0 1rem 2.5rem -1rem rgb(0 0 0 / 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(-0.25rem);
+    transition:
+      opacity var(--duration-quick) var(--ease-smooth-out),
+      transform var(--duration-quick) var(--ease-smooth-out),
+      visibility var(--duration-quick);
+  }
+
+  /* the safe triangle lives in script; :hover is only the no-JS fallback and
+     is switched off as soon as the script takes over the open state.
+     focus-visible rather than focus-within: clicking a bar focuses its anchor,
+     and that shouldn't pin the card open after the pointer walks away */
+  html:not(.toc-scripted) .post-toc:hover > .post-toc-card,
+  .post-toc[data-open='true'] > .post-toc-card,
+  .post-toc:has(:focus-visible) > .post-toc-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+    transition:
+      opacity var(--duration-fast) var(--ease-smooth-out),
+      transform var(--duration-fast) var(--ease-smooth-out),
+      visibility var(--duration-fast);
+  }
+
+  .post-toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-toc-list a {
+    display: block;
+    padding: 0.3125rem 0.5rem;
+    border-radius: var(--radius-md);
+    color: var(--theme-muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    transition:
+      color var(--duration-fast) var(--ease-smooth-out),
+      background-color var(--duration-fast) var(--ease-smooth-out);
+  }
+
+  .post-toc-list a:hover {
+    color: var(--theme-primary);
+  }
+
+  .post-toc-list a[aria-current='true'] {
+    background: var(--theme-bg);
+    color: var(--theme-primary);
+  }
+</style>
