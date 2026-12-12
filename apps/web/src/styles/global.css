@@ -330,6 +330,28 @@ body {
   pointer-events: none;
 }
 
+.home-section-head::after {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  border-top: 1px solid var(--theme-border);
+  border-bottom: 1px solid var(--theme-border);
+  content: '';
+  pointer-events: none;
+}
+
+.home-work-list::after {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--theme-border);
+  content: '';
+  pointer-events: none;
+  bottom: 0;
+}
+
 /* Reveal meaningful pieces in reading order. Parents stay static so their
    children can arrive independently instead of moving in one large chunk. */
 [data-page-reveal],
