@@ -1,3 +1,11 @@
 {
+  "printWidth": 80,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "sortPackageJson": false,
+  "astro": true,
+  "sortTailwindcss": {
+    "stylesheet": "apps/web/src/styles/global.css"
+  },
   "ignorePatterns": []
 }

@@ -1,5 +1,0 @@
-{
-  "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
-  "singleQuote": true,
-  "jsxSingleQuote": true
-}

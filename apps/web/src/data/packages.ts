@@ -26,7 +26,8 @@ export const packages: Package[] = [
     icon: 'better-svg',
     name: 'svg',
     scope: 'mhaadi',
-    description: 'Cross-framework SVG runtime for React, React Native, Vue, Svelte, Solid, Astro and Angular',
+    description:
+      'Cross-framework SVG runtime for React, React Native, Vue, Svelte, Solid, Astro and Angular',
     stack: ['typescript', 'svelte'],
     version: '0.5.1',
     npm: 'https://www.npmjs.com/package/@mhaadi/svg',

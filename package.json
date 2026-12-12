@@ -24,10 +24,10 @@
     "deploy": "turbo -F @portfolio/infra deploy",
     "destroy": "turbo -F @portfolio/infra destroy",
     "update:contributions": "bun scripts/update-contributions.ts",
-    "check": "oxlint && bun run format",
-    "format": "bun run --cwd apps/web format",
+    "check": "oxlint && oxfmt --check .",
+    "format": "oxfmt .",
     "lint": "turbo lint",
-    "fmt": "turbo format"
+    "format:check": "oxfmt --check ."
   },
   "dependencies": {
     "@portfolio/env": "workspace:*",
@@ -35,11 +35,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.7",
+    "@astrojs/compiler-rs": "^0.5.3",
     "@portfolio/config": "workspace:*",
+    "@types/node": "^26.6.7",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.95.0",
-    "turbo": "^2.11.13",
-    "tsrs": "7.1.0-beta.tsrs5"
+    "tsrs": "7.1.0-beta.tsrs5",
+    "turbo": "^2.11.13"
   },
   "packageManager": "bun@1.3.10"
 }

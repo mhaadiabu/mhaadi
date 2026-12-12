@@ -29,88 +29,79 @@ const cmd = installCommand ?? `npm install ${fullName}`;
 <article
   class='flex w-full flex-col gap-1.5 py-5 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-in-out)]'
   data-page-reveal={revealIndex !== undefined ? true : undefined}
-  style={revealIndex !== undefined
-    ? `--page-reveal-index: ${revealIndex}`
-    : undefined}
+  style={
+    revealIndex !== undefined
+      ? `--page-reveal-index: ${revealIndex}`
+      : undefined
+  }
 >
   <div class='flex items-baseline justify-between gap-4'>
-    <h3 class='text-primary text-lg font-medium'>
-      {
-        icon && (
-          <SVG
-            name={icon}
-            class='mr-1.5 inline-block size-4 align-[-0.125em]'
-          />
-        )
-      }
+    <h3 class='text-lg font-medium text-primary'>
+      {icon && (
+        <SVG name={icon} class='mr-1.5 inline-block size-4 align-[-0.125em]' />
+      )}
       {title ?? fullName}
-      <span class='text-muted ml-1.5 font-mono text-sm'>v{version}</span>
+      <span class='ml-1.5 font-mono text-sm text-muted'>v{version}</span>
     </h3>
     <div class='flex shrink-0 gap-0'>
       <a
         href={npm}
         target='_blank'
         rel='noopener noreferrer'
-        class='text-muted hover:text-primary inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
+        class='inline-flex size-11 shrink-0 items-center justify-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
       >
         <SVG name='npm' class='size-4' />
         <span class='sr-only'>npm package</span>
       </a>
-      {
-        github && (
-          <a
-            href={github}
-            target='_blank'
-            rel='noopener noreferrer'
-            class='text-muted hover:text-primary inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-          >
-            <SVG name='github-logo' class='size-4' />
-            <span class='sr-only'>GitHub repository</span>
-          </a>
-        )
-      }
-      {
-        website && (
-          <a
-            href={website}
-            target='_blank'
-            rel='noopener noreferrer'
-            class='text-muted hover:text-primary group/link inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-          >
-            <SVG
-              fill='currentColor'
-              name='arrow-top-right'
-              class='size-4 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5'
-            />
-            <span class='sr-only'>View website</span>
-          </a>
-        )
-      }
+      {github && (
+        <a
+          href={github}
+          target='_blank'
+          rel='noopener noreferrer'
+          class='inline-flex size-11 shrink-0 items-center justify-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
+        >
+          <SVG name='github-logo' class='size-4' />
+          <span class='sr-only'>GitHub repository</span>
+        </a>
+      )}
+      {website && (
+        <a
+          href={website}
+          target='_blank'
+          rel='noopener noreferrer'
+          class='group/link inline-flex size-11 shrink-0 items-center justify-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
+        >
+          <SVG
+            fill='currentColor'
+            name='arrow-top-right'
+            class='size-4 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5'
+          />
+          <span class='sr-only'>View website</span>
+        </a>
+      )}
     </div>
   </div>
 
-  <p class='text-muted text-base'>{description}</p>
+  <p class='text-base text-muted'>{description}</p>
 
   <div class='flex flex-wrap gap-2 pt-1'>
-    {
-      stack.map((tech) => (
-        <div
-          class='text-secondary hover:text-primary flex items-center gap-1.5 transition-colors duration-[var(--duration-fast)]'
-          data-tooltip={iconLabels[tech] ?? tech}
-          role='img'
-          aria-label={iconLabels[tech] ?? tech}
-        >
-          <SVG name={tech} class='size-4' />
-        </div>
-      ))
-    }
+    {stack.map((tech) => (
+      <div
+        class='flex items-center gap-1.5 text-secondary transition-colors duration-[var(--duration-fast)] hover:text-primary'
+        data-tooltip={iconLabels[tech] ?? tech}
+        role='img'
+        aria-label={iconLabels[tech] ?? tech}
+      >
+        <SVG name={tech} class='size-4' />
+      </div>
+    ))}
   </div>
 
-  <div class='text-muted flex items-center gap-2 pt-1 font-mono text-sm'>
-    <code class='text-secondary min-w-0 truncate'>$ {cmd}</code>
+  <div class='flex items-center gap-2 pt-1 font-mono text-sm text-muted'>
+    <code class='min-w-0 truncate text-secondary'>$ {cmd}</code>
     <button
       type='button'
-      class='text-muted hover:text-primary inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
+      class='inline-flex size-11 shrink-0 items-center justify-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
       data-copy-command={cmd}
       aria-label={`Copy ${cmd}`}
     >

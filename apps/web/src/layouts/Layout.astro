@@ -87,9 +87,7 @@ const ogImage = new URL('/og-image.png', site.url);
       document.documentElement.classList.toggle('dark', theme === 'dark');
     </script>
   </head>
-  <body
-    class='bg-bg text-secondary typeset typeset-docs w-full antialiased transition-colors duration-(--duration-fast)'
-  >
+  <body class='typeset typeset-docs w-full bg-bg text-secondary antialiased transition-colors duration-(--duration-fast)'>
     <div class='site-guard flex min-h-screen flex-col'>
       <!-- Theme toggle -->
       <ThemeToggle />
@@ -99,53 +97,51 @@ const ogImage = new URL('/og-image.png', site.url);
           centered ? 'items-center text-center' : 'items-start text-left',
         ]}
       >
-        {
-          showBackButton && (
-            <header
-              class='page-header relative flex w-full flex-col gap-4 px-4 pt-12 pb-8 sm:px-6'
-              data-page-reveal={titleTransitionName ? undefined : true}
-              style='--page-reveal-index: 0'
-            >
-              <div class='flex flex-col gap-1.5'>
-                <a
-                  href={backTo}
-                  data-history-back
-                  data-astro-prefetch
-                  class='link-underline group text-muted hover:text-primary w-fit self-start'
-                >
-                  {!isHomepage && (
-                    <span class='inline-flex items-center gap-1.5'>
-                      <SVG
-                        fill='currentColor'
-                        name='arrow-left'
-                        class='size-4 shrink-0 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover:-translate-x-0.5'
-                      />
-                      <p class='m-0 text-lg leading-none'>back</p>
-                    </span>
-                  )}
-                </a>
-                <h1 transition:name={titleTransitionName}>{title}</h1>
-                {date && (
-                  <time
-                    class='text-secondary font-mono text-sm'
-                    datetime={dateTime}
-                    transition:name={dateTransitionName}
-                  >
-                    {date}
-                  </time>
+        {showBackButton && (
+          <header
+            class='page-header relative flex w-full flex-col gap-4 px-4 pt-12 pb-8 sm:px-6'
+            data-page-reveal={titleTransitionName ? undefined : true}
+            style='--page-reveal-index: 0'
+          >
+            <div class='flex flex-col gap-1.5'>
+              <a
+                href={backTo}
+                data-history-back
+                data-astro-prefetch
+                class='link-underline group w-fit self-start text-muted hover:text-primary'
+              >
+                {!isHomepage && (
+                  <span class='inline-flex items-center gap-1.5'>
+                    <SVG
+                      fill='currentColor'
+                      name='arrow-left'
+                      class='size-4 shrink-0 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover:-translate-x-0.5'
+                    />
+                    <p class='m-0 text-lg leading-none'>back</p>
+                  </span>
                 )}
-              </div>
-              {description && !hideDescription && (
-                <p class='text-base leading-loose'>{description}</p>
+              </a>
+              <h1 transition:name={titleTransitionName}>{title}</h1>
+              {date && (
+                <time
+                  class='font-mono text-sm text-secondary'
+                  datetime={dateTime}
+                  transition:name={dateTransitionName}
+                >
+                  {date}
+                </time>
               )}
-              {time && (
-                <p class='text-base'>
-                  Reading time: <span class='font-semibold'>{time} min</span>
-                </p>
-              )}
-            </header>
-          )
-        }
+            </div>
+            {description && !hideDescription && (
+              <p class='text-base leading-loose'>{description}</p>
+            )}
+            {time && (
+              <p class='text-base'>
+                Reading time: <span class='font-semibold'>{time} min</span>
+              </p>
+            )}
+          </header>
+        )}
         <section
           class:list={[
             'page-content flex w-full flex-1 flex-col',
@@ -164,7 +160,7 @@ const ogImage = new URL('/og-image.png', site.url);
         id='scroll-to-top'
         transition:persist='scroll-to-top'
         data-visible='false'
-        class='bg-bg-secondary text-muted hover:text-primary fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full p-0'
+        class='fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full bg-bg-secondary p-0 text-muted hover:text-primary'
         aria-label='Scroll to top'
       >
         <SVG fill='currentColor' name='arrow-top' class='size-4' />
@@ -193,13 +189,12 @@ const ogImage = new URL('/og-image.png', site.url);
 
       <div
         id='site-tooltip'
-        class='bg-bg-secondary text-primary border-border pointer-events-none fixed z-50 max-w-[calc(100vw-1rem)] rounded-md border px-2.5 py-1.5 font-mono text-xs shadow-lg transition-[opacity,transform] duration-(--duration-quick) data-[state=closed]:translate-y-1 data-[state=closed]:opacity-0 data-[state=open]:translate-y-0 data-[state=open]:opacity-100'
+        class='pointer-events-none fixed z-50 max-w-[calc(100vw-1rem)] rounded-md border border-border bg-bg-secondary px-2.5 py-1.5 font-mono text-xs text-primary shadow-lg transition-[opacity,transform] duration-(--duration-quick) data-[state=closed]:translate-y-1 data-[state=closed]:opacity-0 data-[state=open]:translate-y-0 data-[state=open]:opacity-100'
         data-site-tooltip
         data-state='closed'
         role='tooltip'
         aria-hidden='true'
-      >
-      </div>
+      ></div>
     </div>
   </body>
 </html>
