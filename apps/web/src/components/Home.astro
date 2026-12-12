@@ -18,18 +18,21 @@ const blogPosts = (await getCollection('blog'))
   .slice(0, 2);
 
 const reveal = {
-  whatHeading: 4,
-  whatList: 5,
-  selectedHeading: 9,
-  selectedProject: 10,
-  packages: 10 + featuredProjects.length,
-  workMore: 10 + featuredProjects.length + packages.length,
-  writesHeading: 11 + featuredProjects.length + packages.length,
-  writes: 12 + featuredProjects.length + packages.length,
-  writesMore: 12 + featuredProjects.length + packages.length + blogPosts.length,
+  whatHeading: 3,
+  whatList: 4,
+  selectedHeading: 8,
+  selectedProject: 9,
+  packages: 9 + featuredProjects.length,
+  workMore: 9 + featuredProjects.length + packages.length,
+  writesHeading: 10 + featuredProjects.length + packages.length,
+  writes: 11 + featuredProjects.length + packages.length,
+  writesMore: 11 + featuredProjects.length + packages.length + blogPosts.length,
   stackHeading:
-    13 + featuredProjects.length + packages.length + blogPosts.length,
-  stack: 14 + featuredProjects.length + packages.length + blogPosts.length,
+    12 + featuredProjects.length + packages.length + blogPosts.length,
+  stack: 13 + featuredProjects.length + packages.length + blogPosts.length,
+  activityHeading:
+    17 + featuredProjects.length + packages.length + blogPosts.length,
+  activity: 18 + featuredProjects.length + packages.length + blogPosts.length,
 };
 ---
 
@@ -82,7 +85,6 @@ const reveal = {
             <SVG fill='currentColor' name='arrow-top-right' class='size-3.5' />
           </a>
         </nav>
-        <GitHubContributions revealIndex={3} />
       </header>
     )
   }
@@ -225,6 +227,21 @@ const reveal = {
       <div>
         <Stack revealStart={reveal.stack} />
       </div>
+    </div>
+  </section>
+
+  <section class='flex flex-col'>
+    <div class='home-section-head relative pt-10 pb-4'>
+      <h2
+        class='m-0 text-lg font-normal'
+        data-page-reveal
+        style={`--page-reveal-index: ${reveal.activityHeading}`}
+      >
+        <span class='text-primary'>github activity</span>
+      </h2>
+    </div>
+    <div class='mx-4 pb-4 sm:mx-6'>
+      <GitHubContributions revealIndex={reveal.activity} />
     </div>
   </section>
 </Layout>
