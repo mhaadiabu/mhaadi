@@ -48,6 +48,7 @@ export const packages: Package[] = [
     github: 'https://github.com/mhaadiabu/thinking-orbs-native',
     website: 'https://orbs-native.mhaadi.dev',
     installCommand: 'pnpm add @mhaadi/thinking-orbs-native',
+    featured: true,
   },
 ];
 
