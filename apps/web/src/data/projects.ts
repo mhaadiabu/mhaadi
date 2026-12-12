@@ -16,7 +16,7 @@ export const projects: Project[] = [
   {
     type: 'project',
     title: 'Finora',
-    description: 'A financial OS client and mcp for AI chatbots/agents',
+    description: 'A finance app and MCP server for AI assistants.',
     image: schoolThingImage,
     stack: [
       'expo',
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     type: 'project',
     title: 'SchoolThing',
     description:
-      'A unified school management system for tertiary institutions bringing student workflows into one focused experience.',
+      'One place for university students to manage their academic life.',
     image: schoolThingImage,
     stack: ['tanstack', 'convex'],
     href: 'https://school-thing-zeta.vercel.app',
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
+
 import type { ImageMetadata } from 'astro';
 import schoolThingImage from '../assets/projects/school-thing.png';
 import taskThingImage from '../assets/projects/task-thing.png';

@@ -1,4 +1,7 @@
 ---
+import CopyButton from './CopyButton.astro';
+import ThemeToggle from './ThemeToggle.astro';
+const email = 'mhabubakar999@outlook.com';
 import SVG from '@mhaadi/svg/astro';
 
 const socials = [
@@ -27,21 +30,26 @@ const socials = [
 
 <footer
   transition:persist='site-footer'
-  class='site-footer border-border text-muted relative mx-auto mt-auto flex w-full max-w-3xl items-center justify-center border-x px-4 py-6 sm:px-6 2xl:max-w-5xl'
+  class='site-footer border-border text-muted relative mx-auto mt-auto flex w-full max-w-3xl flex-wrap items-center justify-between border-x px-4 py-6 sm:px-6 2xl:max-w-5xl'
 >
-  <div class='flex flex-row items-center gap-3'>
-    {
-      socials.map(({ label, href, icon }) => (
-        <a
-          href={href}
-          rel='noopener noreferrer'
-          target='_blank'
-          class='hover:text-primary inline-flex size-11 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-        >
-          <SVG name={icon} class='size-5.5' />
-          <span class='sr-only'>{label} link</span>
-        </a>
-      ))
-    }
+  <div class='flex items-center text-sm'>
+    <a class='link-underline' href={`mailto:${email}`}>
+      {email}
+    </a>
+    <CopyButton value={email} />
+  </div>
+  <div class='flex items-center gap-1'>
+    {socials.map(({ label, href, icon }) => (
+      <a
+        href={href}
+        rel='noopener noreferrer'
+        target='_blank'
+        class='hover:text-primary inline-flex size-11 items-center justify-center transition-colors duration-[var(--duration-fast)]'
+      >
+        <SVG name={icon} class='size-5.5' />
+        <span class='sr-only'>{label} link</span>
+      </a>
+    ))}
+    <ThemeToggle />
   </div>
 </footer>
