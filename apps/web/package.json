@@ -9,7 +9,6 @@
     "preview": "astro preview",
     "astro": "astro",
     "dev:bare": "astro dev",
-    "format": "prettier --write .",
     "lint": "oxlint",
     "check-types": "astro sync && tsrs --noEmit"
   },
@@ -27,8 +26,6 @@
   "devDependencies": {
     "@portfolio/config": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
-    "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "tsrs": "7.1.0-beta.tsrs5"
   }

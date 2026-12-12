@@ -28,7 +28,8 @@ Open [http://localhost:4321](http://localhost:4321) in your browser to see the w
 
 ## Git Hooks and Formatting
 
-- Format and lint fix: `bun run check`
+- Format: `bun run format`
+- Check formatting and lint: `bun run check`
 
 ## Project Structure
 
@@ -44,4 +45,6 @@ portfolio/
 - `bun run build`: Build all applications
 - `bun run dev:web`: Start only the web application
 - `bun run check-types`: Check TypeScript types across all apps
-- `bun run check`: Run Oxlint and Oxfmt
+- `bun run format`: Format the repo with Oxfmt
+- `bun run format:check`: Check formatting without writing
+- `bun run check`: Run Oxlint and check formatting with Oxfmt
