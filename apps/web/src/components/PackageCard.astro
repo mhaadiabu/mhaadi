@@ -2,6 +2,7 @@
 import SVG from '@mhaadi/svg/astro';
 import { iconLabels } from '../icons/labels';
 import type { Package } from '../data/packages';
+import { sortStack } from '../data/stack-order';
 
 interface Props extends Package {
   revealIndex?: number;
@@ -85,7 +86,7 @@ const cmd = installCommand ?? `npm install ${fullName}`;
   <p class='text-base text-muted'>{description}</p>
 
   <div class='flex flex-wrap gap-2 pt-1'>
-    {stack.map((tech) => (
+    {sortStack(stack).map((tech) => (
       <div
         class='flex items-center gap-1.5 text-secondary transition-colors duration-[var(--duration-fast)] hover:text-primary'
         data-tooltip={iconLabels[tech] ?? tech}

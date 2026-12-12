@@ -4,6 +4,7 @@ import { iconLabels } from '../icons/labels';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Stack } from '../data/types';
+import { sortStack } from '../data/stack-order';
 
 interface Props {
   title: string;
@@ -285,7 +286,7 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     <p class='line-clamp-2 text-base text-muted'>{description}</p>
 
     <div class='flex flex-wrap gap-2 pt-1'>
-      {stack.map((tech) => (
+      {sortStack(stack).map((tech) => (
         <div
           class='flex items-center gap-1.5 text-secondary transition-colors duration-[var(--duration-fast)] hover:text-primary'
           data-tooltip={iconLabels[tech] ?? tech}
