@@ -15,6 +15,8 @@ export interface Package {
   github?: string;
   website?: string;
   installCommand?: string;
+  /** Featured packages lead the projects page and appear on the homepage */
+  featured?: boolean;
 }
 
 export const packages: Package[] = [
@@ -30,6 +32,7 @@ export const packages: Package[] = [
     github: 'https://github.com/mhaadiabu/better-svg',
     website: 'https://svg.mhaadi.dev',
     installCommand: 'pnpm add @mhaadi/svg',
+    featured: true,
   },
   {
     type: 'package',
@@ -43,5 +46,8 @@ export const packages: Package[] = [
     github: 'https://github.com/mhaadiabu/thinking-orbs-native',
     website: 'https://orbs-native.mhaadi.dev',
     installCommand: 'pnpm add @mhaadi/thinking-orbs-native',
+    featured: true,
   },
 ];
+
+export const featuredPackages = packages.filter((pkg) => pkg.featured);

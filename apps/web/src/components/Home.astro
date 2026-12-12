@@ -8,7 +8,7 @@ import PackageCard from '../components/PackageCard.astro';
 import Stack from '../components/Stack.astro';
 import GitHubContributions from '../components/GitHubContributions.astro';
 import { featuredProjects } from '../data/projects';
-import { packages } from '../data/packages';
+import { featuredPackages } from '../data/packages';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../utils/formatDate';
 
@@ -20,16 +20,19 @@ const reveal = {
   selectedHeading: 3,
   selectedProject: 4,
   packages: 4 + featuredProjects.length,
-  workMore: 4 + featuredProjects.length + packages.length,
-  writesHeading: 5 + featuredProjects.length + packages.length,
-  writes: 6 + featuredProjects.length + packages.length,
-  writesMore: 6 + featuredProjects.length + packages.length + blogPosts.length,
+  workMore: 4 + featuredProjects.length + featuredPackages.length,
+  writesHeading: 5 + featuredProjects.length + featuredPackages.length,
+  writes: 6 + featuredProjects.length + featuredPackages.length,
+  writesMore:
+    6 + featuredProjects.length + featuredPackages.length + blogPosts.length,
   stackHeading:
-    7 + featuredProjects.length + packages.length + blogPosts.length,
-  stack: 8 + featuredProjects.length + packages.length + blogPosts.length,
+    7 + featuredProjects.length + featuredPackages.length + blogPosts.length,
+  stack:
+    8 + featuredProjects.length + featuredPackages.length + blogPosts.length,
   activityHeading:
-    12 + featuredProjects.length + packages.length + blogPosts.length,
-  activity: 13 + featuredProjects.length + packages.length + blogPosts.length,
+    12 + featuredProjects.length + featuredPackages.length + blogPosts.length,
+  activity:
+    13 + featuredProjects.length + featuredPackages.length + blogPosts.length,
 };
 ---
 
@@ -108,7 +111,7 @@ const reveal = {
                 revealIndex={reveal.selectedProject + index}
               />
             )),
-            ...packages.map((pkg, index) => (
+            ...featuredPackages.map((pkg, index) => (
               <PackageCard {...pkg} revealIndex={reveal.packages + index} />
             )),
           ]
