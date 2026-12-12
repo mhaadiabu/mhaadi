@@ -6,7 +6,6 @@ import face from '../assets/face.png';
 import ProjectCard from '../components/ProjectCard.astro';
 import PackageCard from '../components/PackageCard.astro';
 import Stack from '../components/Stack.astro';
-import WhatIDo from '../components/WhatIDo.astro';
 import GitHubContributions from '../components/GitHubContributions.astro';
 import { featuredProjects } from '../data/projects';
 import { packages } from '../data/packages';
@@ -18,21 +17,19 @@ const blogPosts = (await getCollection('blog'))
   .slice(0, 2);
 
 const reveal = {
-  whatHeading: 3,
-  whatList: 4,
-  selectedHeading: 8,
-  selectedProject: 9,
-  packages: 9 + featuredProjects.length,
-  workMore: 9 + featuredProjects.length + packages.length,
-  writesHeading: 10 + featuredProjects.length + packages.length,
-  writes: 11 + featuredProjects.length + packages.length,
-  writesMore: 11 + featuredProjects.length + packages.length + blogPosts.length,
+  selectedHeading: 3,
+  selectedProject: 4,
+  packages: 4 + featuredProjects.length,
+  workMore: 4 + featuredProjects.length + packages.length,
+  writesHeading: 5 + featuredProjects.length + packages.length,
+  writes: 6 + featuredProjects.length + packages.length,
+  writesMore: 6 + featuredProjects.length + packages.length + blogPosts.length,
   stackHeading:
-    12 + featuredProjects.length + packages.length + blogPosts.length,
-  stack: 13 + featuredProjects.length + packages.length + blogPosts.length,
+    7 + featuredProjects.length + packages.length + blogPosts.length,
+  stack: 8 + featuredProjects.length + packages.length + blogPosts.length,
   activityHeading:
-    17 + featuredProjects.length + packages.length + blogPosts.length,
-  activity: 18 + featuredProjects.length + packages.length + blogPosts.length,
+    12 + featuredProjects.length + packages.length + blogPosts.length,
+  activity: 13 + featuredProjects.length + packages.length + blogPosts.length,
 };
 ---
 
@@ -88,21 +85,6 @@ const reveal = {
       </header>
     )
   }
-
-  <section class='flex flex-col'>
-    <div class='home-section-head relative pt-10 pb-4'>
-      <h2
-        class='m-0 text-lg font-normal'
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.whatHeading}`}
-      >
-        <span class='text-primary'>what i like to do</span>
-      </h2>
-    </div>
-    <div class='mx-4 pb-12 sm:mx-6'>
-      <WhatIDo revealStart={reveal.whatList} />
-    </div>
-  </section>
 
   <section id='selected-work' class='flex w-full flex-col'>
     <div class='home-section-head relative pt-10 pb-4'>
