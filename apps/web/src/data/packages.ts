@@ -15,12 +15,15 @@ export interface Package {
   github?: string;
   website?: string;
   installCommand?: string;
+  /** Featured packages lead the projects page and appear on the homepage */
+  featured?: boolean;
 }
 
 export const packages: Package[] = [
   {
     type: 'package',
     title: 'BetterSVG',
+    icon: 'better-svg',
     name: 'svg',
     scope: 'mhaadi',
     description: 'Cross-framework SVG runtime for React, React Native, Vue, Svelte, Solid, Astro and Angular',
@@ -30,10 +33,12 @@ export const packages: Package[] = [
     github: 'https://github.com/mhaadiabu/better-svg',
     website: 'https://svg.mhaadi.dev',
     installCommand: 'pnpm add @mhaadi/svg',
+    featured: true,
   },
   {
     type: 'package',
     title: 'Thinking Orbs Native',
+    icon: 'thinking-orbs-native',
     name: 'thinking-orbs-native',
     scope: 'mhaadi',
     description: 'Animated thinking orbs for React Native.',
@@ -43,5 +48,8 @@ export const packages: Package[] = [
     github: 'https://github.com/mhaadiabu/thinking-orbs-native',
     website: 'https://orbs-native.mhaadi.dev',
     installCommand: 'pnpm add @mhaadi/thinking-orbs-native',
+    featured: true,
   },
 ];
+
+export const featuredPackages = packages.filter((pkg) => pkg.featured);
