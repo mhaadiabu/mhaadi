@@ -4,9 +4,11 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title='404' centered>
-  <Fragment slot='head'><meta name='robots' content='noindex' /></Fragment>
+  <Fragment slot='head'>
+    <meta name='robots' content='noindex' />
+  </Fragment>
   <h1
-    class='text-primary m-0 mb-4 text-8xl font-semibold'
+    class='m-0 mb-4 text-8xl font-semibold text-primary'
     data-page-reveal
     style='--page-reveal-index: 0'
   >
@@ -20,7 +22,7 @@ import Layout from '../layouts/Layout.astro';
     data-astro-prefetch
     data-page-reveal
     style='--page-reveal-index: 2'
-    class='link-underline group text-secondary hover:text-primary inline-flex items-center gap-1'
+    class='link-underline group inline-flex items-center gap-1 text-secondary hover:text-primary'
   >
     <SVG
       fill='currentColor'

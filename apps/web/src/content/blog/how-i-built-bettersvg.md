@@ -39,7 +39,7 @@ i was learning something similar with sanitisation. BetterSVG can fetch an SVG a
 for a while, using an icon pack meant installing it and then telling BetterSVG which icons to register. i had built the renderer, but i was still thinking about the one line i'd liked in Astro Icon.
 
 ```tsx
-<SVG name="lucide:house" size={24} />
+<SVG name='lucide:house' size={24} />
 ```
 
 with the Vite plugin set up, BetterSVG can now find those [catalog icon names in source](https://svg.mhaadi.dev/docs#icon-catalog) and register the icons it finds. local files have their own case. an icon name can come from data the build hasn't seen, so BetterSVG can keep those files out of the initial JavaScript and load them when the app asks for them.
@@ -47,9 +47,9 @@ with the Vite plugin set up, BetterSVG can now find those [catalog icon names in
 i also added a way to import a local SVG as a component in [0.5.0](https://x.com/mhaadiabu/status/2123691923689099741).
 
 ```tsx
-import Logo from "./logo.svg?better-svg";
+import Logo from './logo.svg?better-svg';
 
-<Logo size={24} title="Acme" />;
+<Logo size={24} title='Acme' />;
 ```
 
 Vite can parse and sanitise that file at build time. the component can render on the server and the SVG can be in the initial HTML. there's no reason for a browser to wait around for the library to find a logo that's been sitting in the repo the whole time.

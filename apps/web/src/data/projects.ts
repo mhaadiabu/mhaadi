@@ -20,7 +20,7 @@ export const projects: Project[] = [
     image: matesImage,
     stack: ['expo', 'electron', 'clerk', 'hono', 'drizzle', 'vite', 'neondb'],
     featured: true,
-    href: 'https://askorin.app'
+    href: 'https://askorin.app',
   },
   {
     type: 'project',

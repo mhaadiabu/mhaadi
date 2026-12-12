@@ -27,21 +27,19 @@ const socials = [
 
 <footer
   transition:persist='site-footer'
-  class='site-footer border-border text-muted relative mx-auto mt-auto flex w-full max-w-3xl items-center justify-center border-x px-4 py-6 sm:px-6 2xl:max-w-5xl'
+  class='site-footer relative mx-auto mt-auto flex w-full max-w-3xl items-center justify-center border-x border-border px-4 py-6 text-muted sm:px-6 2xl:max-w-5xl'
 >
   <div class='flex flex-row items-center gap-3'>
-    {
-      socials.map(({ label, href, icon }) => (
-        <a
-          href={href}
-          rel='noopener noreferrer'
-          target='_blank'
-          class='hover:text-primary inline-flex size-11 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-        >
-          <SVG name={icon} class='size-5.5' />
-          <span class='sr-only'>{label} link</span>
-        </a>
-      ))
-    }
+    {socials.map(({ label, href, icon }) => (
+      <a
+        href={href}
+        rel='noopener noreferrer'
+        target='_blank'
+        class='inline-flex size-11 items-center justify-center transition-colors duration-[var(--duration-fast)] hover:text-primary'
+      >
+        <SVG name={icon} class='size-5.5' />
+        <span class='sr-only'>{label} link</span>
+      </a>
+    ))}
   </div>
 </footer>

@@ -37,51 +37,51 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     disabled && 'cursor-not-allowed',
   ]}
   data-page-reveal={revealIndex !== undefined ? true : undefined}
-  style={revealIndex !== undefined
-    ? `--page-reveal-index: ${revealIndex}`
-    : undefined}
->
-  {
-    disabled ? (
-      <div class='relative shrink-0 overflow-hidden sm:w-36'>
-        <Image
-          src={image}
-          alt={title}
-          layout='constrained'
-          widths={[320, 640, 1280]}
-          sizes='(min-width: 48rem) 640px, 100vw'
-          loading='lazy'
-          fetchpriority='auto'
-          class='w-full rounded-none object-cover blur-sm'
-        />
-        <div class='bg-bg/70 absolute inset-0 flex items-center justify-center'>
-          <span class='text-muted text-sm font-medium tracking-wide'>
-            coming soon
-          </span>
-        </div>
-      </div>
-    ) : (
-      <button
-        type='button'
-        data-lightbox
-        data-lightbox-name={shotName}
-        aria-haspopup='dialog'
-        aria-label={`Open ${title} screenshot fullscreen`}
-        class='group/lightbox relative shrink-0 cursor-pointer sm:w-36'
-      >
-        <Image
-          src={image}
-          alt={title}
-          layout='constrained'
-          widths={[320, 640, 1280]}
-          sizes='(min-width: 48rem) 640px, 100vw'
-          loading='lazy'
-          fetchpriority='auto'
-          class='w-full rounded-none object-cover opacity-80 transition-opacity duration-[var(--duration-very-slow)] ease-[var(--ease-out)] group-hover/lightbox:opacity-100 group-hover/project:opacity-100'
-        />
-      </button>
-    )
+  style={
+    revealIndex !== undefined
+      ? `--page-reveal-index: ${revealIndex}`
+      : undefined
   }
+>
+  {disabled ? (
+    <div class='relative shrink-0 overflow-hidden sm:w-36'>
+      <Image
+        src={image}
+        alt={title}
+        layout='constrained'
+        widths={[320, 640, 1280]}
+        sizes='(min-width: 48rem) 640px, 100vw'
+        loading='lazy'
+        fetchpriority='auto'
+        class='w-full rounded-none object-cover blur-sm'
+      />
+      <div class='absolute inset-0 flex items-center justify-center bg-bg/70'>
+        <span class='text-sm font-medium tracking-wide text-muted'>
+          coming soon
+        </span>
+      </div>
+    </div>
+  ) : (
+    <button
+      type='button'
+      data-lightbox
+      data-lightbox-name={shotName}
+      aria-haspopup='dialog'
+      aria-label={`Open ${title} screenshot fullscreen`}
+      class='group/lightbox relative shrink-0 cursor-pointer sm:w-36'
+    >
+      <Image
+        src={image}
+        alt={title}
+        layout='constrained'
+        widths={[320, 640, 1280]}
+        sizes='(min-width: 48rem) 640px, 100vw'
+        loading='lazy'
+        fetchpriority='auto'
+        class='w-full rounded-none object-cover opacity-80 transition-opacity duration-[var(--duration-very-slow)] ease-[var(--ease-out)] group-hover/lightbox:opacity-100 group-hover/project:opacity-100'
+      />
+    </button>
+  )}
 
   <script>
     // fullscreen lightbox for project screenshots
@@ -251,56 +251,50 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
   <div class='flex min-w-0 flex-1 flex-col gap-1.5'>
     <div class='flex items-baseline justify-between gap-4'>
-      <h3 class='text-primary text-lg font-medium'>{title}</h3>
+      <h3 class='text-lg font-medium text-primary'>{title}</h3>
       <div class='flex shrink-0 gap-0'>
-        {
-          github && !disabled && (
-            <a
-              href={github}
-              target='_blank'
-              rel='noopener noreferrer'
-              class='text-muted hover:text-primary inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-            >
-              <SVG name='github-logo' class='size-4' />
-              <span class='sr-only'>GitHub repository</span>
-            </a>
-          )
-        }
-        {
-          href && !disabled && (
-            <a
-              href={href}
-              target='_blank'
-              rel='noopener noreferrer'
-              class='text-muted hover:text-primary group/link inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-            >
-              <SVG
-                fill='currentColor'
-                name='arrow-top-right'
-                class='size-4 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5'
-              />
-              <span class='sr-only'>View project</span>
-            </a>
-          )
-        }
+        {github && !disabled && (
+          <a
+            href={github}
+            target='_blank'
+            rel='noopener noreferrer'
+            class='inline-flex size-11 shrink-0 items-center justify-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
+          >
+            <SVG name='github-logo' class='size-4' />
+            <span class='sr-only'>GitHub repository</span>
+          </a>
+        )}
+        {href && !disabled && (
+          <a
+            href={href}
+            target='_blank'
+            rel='noopener noreferrer'
+            class='group/link inline-flex size-11 shrink-0 items-center justify-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
+          >
+            <SVG
+              fill='currentColor'
+              name='arrow-top-right'
+              class='size-4 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5'
+            />
+            <span class='sr-only'>View project</span>
+          </a>
+        )}
       </div>
     </div>
 
-    <p class='text-muted line-clamp-2 text-base'>{description}</p>
+    <p class='line-clamp-2 text-base text-muted'>{description}</p>
 
     <div class='flex flex-wrap gap-2 pt-1'>
-      {
-        stack.map((tech) => (
-          <div
-            class='text-secondary hover:text-primary flex items-center gap-1.5 transition-colors duration-[var(--duration-fast)]'
-            data-tooltip={iconLabels[tech] ?? tech}
-            role='img'
-            aria-label={iconLabels[tech] ?? tech}
-          >
-            <SVG name={tech} class='size-4' />
-          </div>
-        ))
-      }
+      {stack.map((tech) => (
+        <div
+          class='flex items-center gap-1.5 text-secondary transition-colors duration-[var(--duration-fast)] hover:text-primary'
+          data-tooltip={iconLabels[tech] ?? tech}
+          role='img'
+          aria-label={iconLabels[tech] ?? tech}
+        >
+          <SVG name={tech} class='size-4' />
+        </div>
+      ))}
     </div>
   </div>
 </article>

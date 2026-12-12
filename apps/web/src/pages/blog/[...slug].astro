@@ -41,7 +41,7 @@ const time = readingTime(post.body ?? '');
   titleTransitionName={`blog-title-${post.id}`}
   dateTransitionName={`blog-date-${post.id}`}
 >
-  <article class='blog-post text-[17px] flex flex-col gap-4'>
+  <article class='blog-post flex flex-col gap-4 text-[17px]'>
     <Content />
   </article>
 
@@ -59,7 +59,7 @@ const time = readingTime(post.body ?? '');
           data-page-reveal
           class='group flex max-w-sm flex-col gap-1'
         >
-          <span class='text-muted flex items-center gap-1.5 font-mono text-xs'>
+          <span class='flex items-center gap-1.5 font-mono text-xs text-muted'>
             <SVG
               fill='currentColor'
               name='arrow-left'
@@ -67,7 +67,7 @@ const time = readingTime(post.body ?? '');
             />
             previous
           </span>
-          <span class='text-secondary group-hover:text-primary text-base leading-snug transition-colors duration-[var(--duration-fast)]'>
+          <span class='text-base leading-snug text-secondary transition-colors duration-[var(--duration-fast)] group-hover:text-primary'>
             {previous.data.title}
           </span>
         </a>
@@ -79,7 +79,7 @@ const time = readingTime(post.body ?? '');
           data-page-reveal
           class='group flex max-w-sm flex-col items-end gap-1 text-right sm:ml-auto'
         >
-          <span class='text-muted flex items-center gap-1.5 font-mono text-xs'>
+          <span class='flex items-center gap-1.5 font-mono text-xs text-muted'>
             next
             <SVG
               fill='currentColor'
@@ -87,7 +87,7 @@ const time = readingTime(post.body ?? '');
               class='size-3 shrink-0 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover:translate-x-0.5'
             />
           </span>
-          <span class='text-secondary group-hover:text-primary text-base leading-snug transition-colors duration-[var(--duration-fast)]'>
+          <span class='text-base leading-snug text-secondary transition-colors duration-[var(--duration-fast)] group-hover:text-primary'>
             {next.data.title}
           </span>
         </a>
