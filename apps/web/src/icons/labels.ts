@@ -34,4 +34,5 @@ export const iconLabels: Record<string, string> = {
   svelte: 'Svelte',
   hono: 'Hono',
   'cloudflare-workers': 'Cloudflare Workers',
+  electron: 'Electron',
 };

@@ -1,5 +1,6 @@
 export type Stack =
   | 'expo'
+  | 'electron'
   | 'nextjs'
   | 'tanstack'
   | 'reactjs'
