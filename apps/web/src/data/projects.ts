@@ -15,6 +15,15 @@ export interface Project {
 export const projects: Project[] = [
   {
     type: 'project',
+    title: 'Mates',
+    description: 'Your personal team of AI assistants',
+    image: matesImage,
+    stack: ['expo', 'electron', 'clerk', 'hono', 'drizzle', 'vite', 'neondb'],
+    featured: true,
+    href: 'https://askorin.app'
+  },
+  {
+    type: 'project',
     title: 'Finora',
     description: 'A financial OS client and mcp for AI chatbots/agents',
     image: schoolThingImage,
@@ -74,3 +83,4 @@ export const featuredProjects = projects.filter((p) => p.featured);
 import type { ImageMetadata } from 'astro';
 import schoolThingImage from '../assets/projects/school-thing.png';
 import taskThingImage from '../assets/projects/task-thing.png';
+import matesImage from '../assets/projects/mates.png';
