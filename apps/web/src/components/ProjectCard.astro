@@ -111,7 +111,7 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         lightbox.setAttribute('aria-hidden', 'true');
         lightbox.tabIndex = -1;
         lightbox.innerHTML =
-          '<button type="button" data-lightbox-close class="text-primary hover:text-secondary absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-bg-secondary text-2xl leading-none transition-colors" aria-label="Close screenshot">&times;</button><img class="max-h-full w-auto max-w-full rounded-lg object-contain" />';
+          '<button type="button" data-lightbox-close class="text-primary hover:text-secondary absolute top-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-bg-secondary text-2xl leading-none transition-colors" aria-label="Close screenshot">&times;</button><img class="max-h-full w-auto max-w-full rounded-lg object-contain" />';
         lightbox.addEventListener('click', (event) => {
           const target = event.target as HTMLElement;
           if (target === lightbox || target.closest('[data-lightbox-close]')) {
