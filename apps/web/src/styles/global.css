@@ -4,23 +4,11 @@
 
 /* latin-only variable fonts — single woff2 each, browser fetches only these */
 @font-face {
-  font-family: 'Public Sans Variable';
+  font-family: 'Geist Variable';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url('@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Instrument Sans Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2')
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
     format('woff2-variations');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -41,15 +29,15 @@
 }
 
 .typeset-docs {
-  --typeset-font-body: 'Instrument Sans Variable', sans-serif;
-  --typeset-font-heading: 'Public Sans Variable', sans-serif;
+  --typeset-font-body: 'Geist Variable', sans-serif;
+  --typeset-font-heading: 'Geist Variable', sans-serif;
   --typeset-font-mono: 'Geist Mono Variable', monospace;
-  --typeset-size: 15px;
-  --typeset-leading: 1.85;
+  --typeset-size: 16px;
+  --typeset-leading: 1.75;
   --typeset-flow: 1em;
 }
 @theme inline {
-  --font-sans: 'Instrument Sans Variable', sans-serif;
+  --font-sans: 'Geist Variable', sans-serif;
   --font-mono: 'Geist Mono Variable', monospace;
   --radius-lg: 0.625rem;
   --radius-md: 0.5rem;
@@ -95,7 +83,7 @@
 @property --theme-muted {
   syntax: '<color>';
   inherits: true;
-  initial-value: oklch(0.52 0 0);
+  initial-value: oklch(0.48 0 0);
 }
 :root {
   --duration-quick: 150ms;
@@ -103,7 +91,7 @@
   --duration-slow: 400ms;
   --duration-very-slow: 500ms;
   --duration-page-reveal: 800ms;
-  --stagger-page-reveal: 60ms;
+  --stagger-page-reveal: 30ms;
   --ease-page-reveal: cubic-bezier(0.2, 0.6, 0.2, 1);
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: ease-in-out;
@@ -116,7 +104,7 @@
   --theme-bg: oklch(1 0 0);
   --theme-bg-secondary: oklch(0.975 0.001 264);
   --theme-border: oklch(0.9 0.003 286);
-  --theme-muted: oklch(0.52 0 0);
+  --theme-muted: oklch(0.48 0 0);
   transition:
     --theme-primary var(--duration-fast) var(--ease-out),
     --theme-secondary var(--duration-fast) var(--ease-out),
@@ -133,7 +121,7 @@
   --theme-bg: oklch(0.145 0 0);
   --theme-bg-secondary: oklch(0.205 0 0);
   --theme-border: oklch(0.269 0 0);
-  --theme-muted: oklch(0.62 0 0);
+  --theme-muted: oklch(0.7 0 0);
 }
 /* in-page anchors (the post toc) glide instead of jumping; the
    prefers-reduced-motion block below forces this back to auto */
@@ -340,28 +328,6 @@ body {
   );
   content: '';
   pointer-events: none;
-}
-
-.home-section-head::after {
-  position: absolute;
-  top: 1.5rem;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  border-top: 1px solid var(--theme-border);
-  border-bottom: 1px solid var(--theme-border);
-  content: '';
-  pointer-events: none;
-}
-
-.home-work-list::after {
-  position: absolute;
-  inset-inline: 0;
-  border-top: 1px solid var(--theme-border);
-  content: '';
-  pointer-events: none;
-  bottom: 0;
 }
 
 /* Reveal meaningful pieces in reading order. Parents stay static so their

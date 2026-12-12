@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/site';
 import { ClientRouter } from 'astro:transitions';
-import instrumentSansLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import SVG from '@mhaadi/svg/astro';
 
 interface Props {
@@ -67,7 +67,7 @@ const ogImage = new URL('/og-image.png', site.url);
     <ClientRouter />
     <link
       rel='preload'
-      href={instrumentSansLatin}
+      href={geistLatin}
       as='font'
       type='font/woff2'
       crossorigin
