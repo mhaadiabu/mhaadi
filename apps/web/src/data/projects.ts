@@ -75,7 +75,6 @@ export const projects: Project[] = [
     ],
     href: 'https://task-thing.onrender.com',
     github: 'https://github.com/mhaadiabu/task-thing',
-    featured: true,
   },
 ];
 
