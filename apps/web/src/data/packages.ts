@@ -23,6 +23,7 @@ export const packages: Package[] = [
   {
     type: 'package',
     title: 'BetterSVG',
+    icon: 'better-svg',
     name: 'svg',
     scope: 'mhaadi',
     description: 'Cross-framework SVG runtime for React, React Native, Vue, Svelte, Solid, Astro and Angular',
@@ -37,6 +38,7 @@ export const packages: Package[] = [
   {
     type: 'package',
     title: 'Thinking Orbs Native',
+    icon: 'thinking-orbs-native',
     name: 'thinking-orbs-native',
     scope: 'mhaadi',
     description: 'Animated thinking orbs for React Native.',
