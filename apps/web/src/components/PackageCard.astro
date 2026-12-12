@@ -1,4 +1,5 @@
 ---
+import CopyButton from './CopyButton.astro';
 import SVG from '@mhaadi/svg/astro';
 import { iconLabels } from '../icons/labels';
 import type { Package } from '../data/packages';
@@ -108,67 +109,6 @@ const cmd = installCommand ?? `npm install ${fullName}`;
 
   <div class='text-muted flex items-center gap-2 pt-1 font-mono text-sm'>
     <code class='text-secondary min-w-0 truncate'>$ {cmd}</code>
-    <button
-      type='button'
-      class='text-muted hover:text-primary inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-[var(--duration-fast)]'
-      data-copy-command={cmd}
-      aria-label={`Copy ${cmd}`}
-    >
-      <SVG name='copy' class='size-3.5' data-copy-icon />
-      <SVG name='check' class='hidden size-3.5' data-copied-icon />
-    </button>
+    <CopyButton value={cmd} />
   </div>
 </article>
-
-<script>
-  // delegated so copy buttons keep working after view-transition DOM swaps
-  const copyTimers = new WeakMap<HTMLButtonElement, number>();
-  const copySequences = new WeakMap<HTMLButtonElement, number>();
-
-  document.addEventListener('click', async (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
-      '[data-copy-command]',
-    );
-    if (!button) return;
-
-    const command = button.dataset.copyCommand;
-    if (!command) return;
-
-    const sequence = (copySequences.get(button) ?? 0) + 1;
-    copySequences.set(button, sequence);
-    try {
-      if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
-      await navigator.clipboard.writeText(command);
-    } catch {
-      button.setAttribute('aria-label', 'Copy failed');
-      const existingTimer = copyTimers.get(button);
-      if (existingTimer) window.clearTimeout(existingTimer);
-      copyTimers.set(
-        button,
-        window.setTimeout(() => {
-          if (copySequences.get(button) !== sequence) return;
-          button.setAttribute('aria-label', `Copy ${command}`);
-          copyTimers.delete(button);
-        }, 1500),
-      );
-      return;
-    }
-    if (copySequences.get(button) !== sequence) return;
-
-    const existingTimer = copyTimers.get(button);
-    if (existingTimer) window.clearTimeout(existingTimer);
-    button.querySelector('[data-copy-icon]')?.classList.add('hidden');
-    button.querySelector('[data-copied-icon]')?.classList.remove('hidden');
-    button.setAttribute('aria-label', 'Command copied');
-    copyTimers.set(
-      button,
-      window.setTimeout(() => {
-        if (copySequences.get(button) !== sequence) return;
-        button.querySelector('[data-copy-icon]')?.classList.remove('hidden');
-        button.querySelector('[data-copied-icon]')?.classList.add('hidden');
-        button.setAttribute('aria-label', `Copy ${command}`);
-        copyTimers.delete(button);
-      }, 1500),
-    );
-  });
-</script>

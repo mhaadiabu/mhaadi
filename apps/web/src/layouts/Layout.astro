@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/site';
 import { ClientRouter } from 'astro:transitions';
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
@@ -16,7 +15,6 @@ interface Props {
   centered?: boolean;
   time?: number;
   hideDescription?: boolean;
-  hideFooter?: boolean;
   titleTransitionName?: string;
   dateTransitionName?: string;
 }
@@ -30,7 +28,6 @@ const {
   centered = false,
   time,
   hideDescription = false,
-  hideFooter = false,
   titleTransitionName,
   dateTransitionName,
 } = Astro.props;
@@ -91,8 +88,6 @@ const ogImage = new URL('/og-image.png', site.url);
     class='bg-bg text-secondary typeset typeset-docs w-full antialiased transition-colors duration-(--duration-fast)'
   >
     <div class='site-guard flex min-h-screen flex-col'>
-      <!-- Theme toggle -->
-      <ThemeToggle />
       <main
         class:list={[
           'site-frame mx-auto flex w-full max-w-3xl flex-1 flex-col 2xl:max-w-5xl',
@@ -157,7 +152,7 @@ const ogImage = new URL('/og-image.png', site.url);
         </section>
       </main>
 
-      {!hideFooter && <Footer />}
+      <Footer />
 
       <!-- Scroll to top button -->
       <button

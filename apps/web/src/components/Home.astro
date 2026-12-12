@@ -3,199 +3,199 @@ import Layout from '../layouts/Layout.astro';
 import SVG from '@mhaadi/svg/astro';
 import { Image } from 'astro:assets';
 import face from '../assets/face.png';
-import ProjectCard from '../components/ProjectCard.astro';
-import PackageCard from '../components/PackageCard.astro';
-import Stack from '../components/Stack.astro';
-import WhatIDo from '../components/WhatIDo.astro';
-import GitHubContributions from '../components/GitHubContributions.astro';
-import { featuredProjects } from '../data/projects';
+import school from '../assets/projects/school-thing.png';
+import GitHubContributions from './GitHubContributions.astro';
+import { projects } from '../data/projects';
 import { packages } from '../data/packages';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../utils/formatDate';
 
 const blogPosts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 2);
+  .slice(0, 3);
 
-const reveal = {
-  whatHeading: 4,
-  whatList: 5,
-  selectedHeading: 9,
-  selectedProject: 10,
-  packages: 10 + featuredProjects.length,
-  workMore: 10 + featuredProjects.length + packages.length,
-  writesHeading: 11 + featuredProjects.length + packages.length,
-  writes: 12 + featuredProjects.length + packages.length,
-  writesMore: 12 + featuredProjects.length + packages.length + blogPosts.length,
-  stackHeading:
-    13 + featuredProjects.length + packages.length + blogPosts.length,
-  stack: 14 + featuredProjects.length + packages.length + blogPosts.length,
-};
+const work = [
+  ...packages.filter((pkg) => pkg.name === 'svg'),
+  ...projects.filter((project) => project.title === 'SchoolThing'),
+  ...packages.filter((pkg) => pkg.name === 'thinking-orbs-native'),
+  ...projects.filter((project) => project.title === 'Finora'),
+];
 ---
 
 <Layout>
-  {
-    (
-      <header class='grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 pt-16 pb-12 sm:px-6'>
-        <div
-          class='flex min-w-0 flex-col gap-1.5'
-          data-page-reveal
-          style='--page-reveal-index: 0'
-        >
-          <h1 class='text-primary text-4xl font-semibold tracking-tight sm:text-5xl'>
-            haadi
-          </h1>
-          <p class='text-secondary font-mono text-base'>frontend engineer</p>
-        </div>
-        <Image
-          src={face}
-          alt='haadi'
-          width={136}
-          height={136}
-          class='size-[6.8rem] rounded-full border-2 border-[#0a0a0a] bg-white object-cover sm:size-[8.5rem]'
-          loading='eager'
-          data-page-reveal
-          style='--page-reveal-index: 1'
-        />
-        <nav
-          class='col-span-full flex flex-wrap gap-x-4 gap-y-2 sm:col-span-1 sm:col-start-1'
-          aria-label='Primary'
-          data-page-reveal
-          style='--page-reveal-index: 2'
-        >
-          <a
-            href='#selected-work'
-            class='link-underline text-secondary hover:text-primary inline-flex items-center gap-1 text-sm'
-          >
-            see selected work
-            <SVG fill='currentColor' name='arrow-right' class='size-3.5 rotate-90' />
-          </a>
-          <a
-            href='/blog'
-            data-astro-prefetch
-            class='link-underline text-secondary hover:text-primary inline-flex items-center gap-1 text-sm'
-          >
-            read the blog
-            <SVG fill='currentColor' name='arrow-top-right' class='size-3.5' />
-          </a>
-        </nav>
-        <GitHubContributions revealIndex={3} />
-      </header>
-    )
-  }
+  <header
+    class='grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-5 px-4 py-16 sm:px-6'
+    data-page-reveal
+  >
+    <h1 class='text-6xl font-normal leading-none sm:text-7xl'>haadi</h1>
+    <Image
+      src={face}
+      alt=''
+      width={136}
+      height={136}
+      loading='eager'
+      class='size-20 rounded-full bg-white motion-safe:transition-transform motion-safe:hover:rotate-6 sm:row-span-2 sm:size-32'
+    />
+    <p class='col-span-full m-0 max-w-lg text-base sm:col-span-1 sm:text-lg'>
+      i'm a frontend engineer based in ghana. i build web and mobile apps, make
+      tools for other developers and refactor for fun.
+    </p>
+    <nav
+      aria-label='Primary'
+      class='col-span-full flex flex-wrap gap-5 text-sm'
+    >
+      <a class='link-underline' href='#selected-work'>
+        selected work ↓
+      </a>
+      <a class='link-underline' href='/blog'>
+        writing
+      </a>
+      <a class='link-underline' href='https://github.com/mhaadiabu'>
+        github ↗
+      </a>
+      <a class='link-underline' href='https://x.com/mhaadiabu'>
+        x ↗
+      </a>
+    </nav>
+  </header>
 
-  <section class='flex flex-col'>
-    <div class='home-section-head relative pt-10 pb-4'>
-      <h2
-        class='m-0 text-lg font-normal'
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.whatHeading}`}
-      >
-        <span class='text-primary'>what i like to do</span>
-      </h2>
-    </div>
-    <div class='mx-4 pb-12 sm:mx-6'>
-      <WhatIDo revealStart={reveal.whatList} />
-    </div>
-  </section>
-
-  <section id='selected-work' class='flex w-full flex-col'>
-    <div class='home-section-head relative pt-10 pb-4'>
-      <h2
-        class='m-0 text-lg font-normal'
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.selectedHeading}`}
-      >
-        <span class='text-primary'>selected work</span>
-      </h2>
-    </div>
-    <div class='flex w-full flex-col pb-12'>
-      <div
-        class='home-work-list dim-list relative mt-6 flex w-full flex-col [&>*]:relative [&>article]:px-4 sm:[&>article]:px-6'
-      >
-        {
-          [
-            ...featuredProjects.map((project, index) => (
-              <ProjectCard
-                {...project}
-                revealIndex={reveal.selectedProject + index}
+  <section id='selected-work' class='pb-14'>
+    <h2 class='home-section-head relative pt-10 pb-4 text-[22px] font-medium'>
+      selected work
+    </h2>
+    {work.map((item) => {
+      const href =
+        item.type === 'package'
+          ? item.website
+          : item.disabled
+            ? undefined
+            : item.href;
+      return (
+        <article class='group flex items-center gap-4 px-4 py-5 transition-colors hover:bg-bg-secondary sm:gap-6 sm:px-6'>
+          <div
+            aria-hidden='true'
+            class='bg-bg-secondary grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-lg sm:h-24 sm:w-36'
+          >
+            {item.title === 'SchoolThing' && (
+              <Image
+                src={school}
+                alt=''
+                width={320}
+                class='size-full object-cover object-left-top motion-safe:transition-transform motion-safe:group-hover:scale-110'
               />
-            )),
-            ...packages.map((pkg, index) => (
-              <PackageCard {...pkg} revealIndex={reveal.packages + index} />
-            )),
-          ]
-        }
-      </div>
-      <div
-        class='home-more-cell relative'
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.workMore}`}
-      >
-        <a
-          href='/projects'
-          data-astro-prefetch
-          class='text-muted hover:text-primary group mt-3 flex w-full items-center gap-1.5 px-4 py-3 text-sm sm:px-6'
-        >
-          <span class='link-underline'>view all work</span>
-          <SVG
-            fill='currentColor'
-            name='arrow-right'
-            class='size-3 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] group-hover:translate-x-0.5'
-          />
-        </a>
-      </div>
-    </div>
+            )}
+            {item.title === 'BetterSVG' && (
+              <svg
+                viewBox='0 0 60 60'
+                class='size-14 text-accent motion-safe:transition-transform motion-safe:group-hover:rotate-45'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2'
+              >
+                {[0, 45, 90, 135].map((angle) => (
+                  <ellipse
+                    cx='30'
+                    cy='30'
+                    rx='12'
+                    ry='27'
+                    transform={`rotate(${angle} 30 30)`}
+                  />
+                ))}
+              </svg>
+            )}
+            {item.title === 'Thinking Orbs Native' && (
+              <span class='orb size-12 rounded-full' />
+            )}
+            {item.title === 'Finora' && (
+              <svg
+                viewBox='0 0 64 48'
+                class='size-14 text-emerald-500'
+                fill='currentColor'
+              >
+                {[14, 26, 20, 32, 42].map((height, i) => (
+                  <rect
+                    x={i * 13}
+                    y={46 - height}
+                    width='9'
+                    height={height}
+                    rx='3'
+                    opacity={0.45 + i * 0.13}
+                  />
+                ))}
+              </svg>
+            )}
+          </div>
+          <div>
+            <h3 class='text-lg font-medium'>
+              {href ? (
+                <a class='link-underline' href={href}>
+                  {item.title} ↗
+                </a>
+              ) : (
+                item.title
+              )}
+              {!href && (
+                <span class='text-muted ml-1 inline-block font-mono text-xs font-normal'>
+                  coming soon
+                </span>
+              )}
+            </h3>
+            <p class='text-muted m-0 text-base'>{item.description}</p>
+            {item.title === 'BetterSVG' && (
+              <a
+                class='text-accent link-underline text-sm'
+                href='/blog/how-i-built-bettersvg'
+              >
+                how i built it →
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
+    <a class='link-underline mx-4 text-sm sm:mx-6' href='/projects'>
+      view all work →
+    </a>
   </section>
 
   <section class='flex flex-col'>
     <div class='home-section-head relative pt-10 pb-4'>
-      <h2
-        class='m-0 text-lg font-normal'
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.writesHeading}`}
-      >
-        <span class='text-primary'>recent writes</span>
+      <h2 class='m-0 text-[22px] font-medium'>
+        <span class='text-primary'>writing</span>
       </h2>
     </div>
     <div class='flex flex-col pb-12'>
-      <div
-        class='home-blog-list blog-list relative flex flex-col [&>*]:relative'
-      >
-        {
-          blogPosts.map((post) => (
-            <a
-              href={`/blog/${post.id}`}
-              data-astro-prefetch
-              class='flex w-full flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:px-6'
-            >
-              <div class='flex flex-col gap-0.5'>
-                <span
-                  class='text-primary text-lg font-normal'
-                  transition:name={`blog-title-${post.id}`}
-                >
-                  {post.data.title}
-                </span>
-                <span class='text-muted line-clamp-3 text-base'>
-                  {post.data.description}
-                </span>
-              </div>
-              <time
-                datetime={post.data.date.toISOString()}
-                class='text-muted pt-1.5 font-mono text-sm whitespace-nowrap tabular-nums sm:pt-0'
-                transition:name={`blog-date-${post.id}`}
+      <div class='home-blog-list blog-list relative flex flex-col [&>*]:relative'>
+        {blogPosts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            data-astro-prefetch
+            class='flex w-full flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:px-6'
+          >
+            <div class='flex flex-col gap-0.5'>
+              <span
+                class='text-primary text-lg font-medium'
+                transition:name={`blog-title-${post.id}`}
               >
-                {formatDate(post.data.date)}
-              </time>
-            </a>
-          ))
-        }
+                {post.data.title}
+              </span>
+              <span class='text-muted line-clamp-3 text-base'>
+                {post.data.description}
+              </span>
+            </div>
+            <time
+              datetime={post.data.date.toISOString()}
+              class='text-muted pt-1.5 font-mono text-[13px] whitespace-nowrap tabular-nums sm:pt-0'
+              transition:name={`blog-date-${post.id}`}
+            >
+              {formatDate(post.data.date)}
+            </time>
+          </a>
+        ))}
       </div>
       <a
         href='/blog'
         data-astro-prefetch
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.writesMore}`}
         class='link-underline text-muted hover:text-primary group mx-4 mt-3 inline-flex w-fit items-center gap-1.5 text-sm sm:mx-6'
       >
         view all posts
@@ -208,20 +208,33 @@ const reveal = {
     </div>
   </section>
 
-  <section class='flex flex-col'>
-    <div class='home-section-head relative pt-10 pb-4'>
-      <h2
-        class='m-0 text-lg font-normal'
-        data-page-reveal
-        style={`--page-reveal-index: ${reveal.stackHeading}`}
-      >
-        <span class='text-primary'>what i work with</span>
-      </h2>
-    </div>
-    <div class='flex flex-col pb-0'>
-      <div>
-        <Stack revealStart={reveal.stack} />
-      </div>
+  <section class='pb-14'>
+    <h2 class='home-section-head relative pt-10 text-[22px] font-medium'>
+      github activity
+    </h2>
+    <div class='px-4 sm:px-6'>
+      <GitHubContributions />
     </div>
   </section>
 </Layout>
+
+<style>
+  .orb {
+    background:
+      radial-gradient(circle at 32% 28%, white, transparent 35%),
+      conic-gradient(#648aff, #ba85ff, #68dbff, #648aff);
+    box-shadow:
+      inset -5px -6px 12px #3730a355,
+      0 0 18px #818cf855;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orb {
+      animation: breathe 3s ease-in-out infinite alternate;
+    }
+    @keyframes breathe {
+      to {
+        transform: scale(1.15) rotate(75deg);
+      }
+    }
+  }
+</style>
