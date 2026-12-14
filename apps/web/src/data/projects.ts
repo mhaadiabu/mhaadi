@@ -26,7 +26,7 @@ export const projects: Project[] = [
     type: 'project',
     title: 'Finora',
     description: 'A financial OS client and mcp for AI chatbots/agents',
-    image: schoolThingImage,
+    image: matesImage,
     stack: [
       'expo',
       'clerk',
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     description:
       'A comprehensive Hospital Management System built for the UPSA Ewuntoma Clinic.',
     image: schoolThingImage,
-    stack: ['tanstack', 'convex'],
+    stack: ['tanstack', 'convex', 'better-auth'],
     disabled: true,
   },
   {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     description:
       'A unified school management system for tertiary institutions bringing student workflows into one focused experience.',
     image: schoolThingImage,
-    stack: ['tanstack', 'convex'],
+    stack: ['tanstack', 'convex', 'workos'],
     href: 'https://school-thing-zeta.vercel.app',
     disabled: true,
   },
@@ -72,6 +72,7 @@ export const projects: Project[] = [
       'drizzle',
       'neondb',
       'tanstack-query',
+      'better-auth',
     ],
     href: 'https://task-thing.onrender.com',
     github: 'https://github.com/mhaadiabu/task-thing',
