@@ -7,8 +7,7 @@ This project was created with [Better-T-Stack](https://github.com/AmanVarshney01
 - **TypeScript** - For type safety and improved developer experience
 - **Astro** - The web framework for content-driven websites
 - **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Turborepo** - Optimized monorepo build system
-- **Oxlint** - Oxlint + Oxfmt (linting & formatting)
+- **Vite+** - Vite, Oxlint, Oxfmt, tsrs and Vite Task in one toolchain
 
 ## Getting Started
 
@@ -29,7 +28,7 @@ Open [http://localhost:4321](http://localhost:4321) in your browser to see the w
 ## Git Hooks and Formatting
 
 - Format: `bun run format`
-- Check formatting and lint: `bun run check`
+- Check formatting, lint and types: `bun run check`
 
 ## Project Structure
 
@@ -44,7 +43,9 @@ portfolio/
 - `bun run dev`: Start all applications in development mode
 - `bun run build`: Build all applications
 - `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
+- `bun run check`: Format, lint and type check the repo
+- `bun run check-types`: Type check across all packages
 - `bun run format`: Format the repo with Oxfmt
 - `bun run format:check`: Check formatting without writing
-- `bun run check`: Run Oxlint and check formatting with Oxfmt
+- `bun run deploy`: Deploy the site with alchemy
+- `bun run destroy`: Tear down the deployed stack
