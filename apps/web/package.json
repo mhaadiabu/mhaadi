@@ -8,7 +8,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "dev:bare": "astro dev",
     "lint": "oxlint",
     "check-types": "astro sync && tsrs --noEmit"
   },

@@ -48,10 +48,6 @@ export const web = await Vite('web', {
   build: {
     command: 'bun run build',
   },
-  dev: {
-    command: 'bun run dev:bare -- --host 0.0.0.0 --port 4321',
-    domain: 'localhost:4321',
-  },
 });
 
 console.log(`Web    -> ${web.url}`);
