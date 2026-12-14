@@ -10,7 +10,9 @@
       "dotenv": "^18.0.10",
       "zod": "^4.6.7",
       "@cloudflare/workers-types": "^5.20261125.1",
-      "alchemy": "^0.91.2"
+      "alchemy": "^0.91.2",
+      "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+      "vite-plus": "1.10.0"
     }
   },
   "type": "module",
@@ -25,7 +27,8 @@
     "check-types": "vp run -F web sync && vp check --no-fmt --no-lint",
     "deploy": "vp run -F @portfolio/infra deploy",
     "destroy": "vp run -F @portfolio/infra destroy",
-    "update:contributions": "vpx scripts/update-contributions.ts"
+    "update:contributions": "vpx scripts/update-contributions.ts",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@portfolio/env": "workspace:*",
@@ -36,7 +39,11 @@
     "@astrojs/compiler-rs": "^0.5.3",
     "@portfolio/config": "workspace:*",
     "@types/node": "^26.6.7",
-    "vite-plus": "^1.10.0"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   },
-  "packageManager": "bun@1.3.10"
+  "packageManager": "bun@1.3.10",
+  "overrides": {
+    "vite": "catalog:"
+  }
 }
