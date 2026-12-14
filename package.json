@@ -25,7 +25,7 @@
     "check-types": "vp run -F web sync && vp check --no-fmt --no-lint",
     "deploy": "vp run -F @portfolio/infra deploy",
     "destroy": "vp run -F @portfolio/infra destroy",
-    "update:contributions": "bun scripts/update-contributions.ts"
+    "update:contributions": "vpx scripts/update-contributions.ts"
   },
   "dependencies": {
     "@portfolio/env": "workspace:*",
@@ -35,7 +35,6 @@
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.5.3",
     "@portfolio/config": "workspace:*",
-    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.7",
     "vite-plus": "^1.10.0"
   },
