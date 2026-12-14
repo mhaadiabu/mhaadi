@@ -7,29 +7,28 @@ This project was created with [Better-T-Stack](https://github.com/AmanVarshney01
 - **TypeScript** - For type safety and improved developer experience
 - **Astro** - The web framework for content-driven websites
 - **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Turborepo** - Optimized monorepo build system
-- **Oxlint** - Oxlint + Oxfmt (linting & formatting)
+- **Vite+** - Vite, Oxlint, Oxfmt, tsrs and Vite Task in one toolchain
 
 ## Getting Started
 
-First, install the dependencies:
+Install [Vite+](https://viteplus.dev/guide) once, then install the dependencies:
 
 ```bash
-bun install
+vp install
 ```
 
 Then, run the development server:
 
 ```bash
-bun run dev
+vp run dev
 ```
 
 Open [http://localhost:4321](http://localhost:4321) in your browser to see the web application.
 
 ## Git Hooks and Formatting
 
-- Format: `bun run format`
-- Check formatting and lint: `bun run check`
+- Format: `vp run format`
+- Check formatting, lint and types: `vp run check`
 
 ## Project Structure
 
@@ -41,10 +40,12 @@ portfolio/
 
 ## Available Scripts
 
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run format`: Format the repo with Oxfmt
-- `bun run format:check`: Check formatting without writing
-- `bun run check`: Run Oxlint and check formatting with Oxfmt
+- `vp run dev`: Start all applications in development mode
+- `vp run build`: Build all applications
+- `vp run dev:web`: Start only the web application
+- `vp run check`: Format, lint and type check the repo
+- `vp run check-types`: Type check across all packages
+- `vp run format`: Format the repo with Oxfmt
+- `vp run format:check`: Check formatting without writing
+- `vp run deploy`: Deploy the site with alchemy
+- `vp run destroy`: Tear down the deployed stack

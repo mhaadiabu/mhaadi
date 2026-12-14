@@ -8,8 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "oxlint",
-    "check-types": "astro sync && tsrs --noEmit"
+    "sync": "astro sync"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -25,7 +24,6 @@
   "devDependencies": {
     "@portfolio/config": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5",
-    "tsrs": "7.1.0-beta.tsrs5"
+    "tailwindcss": "^4.3.5"
   }
 }

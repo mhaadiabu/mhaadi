@@ -76,9 +76,17 @@ function getArgument(name: string) {
   return index === -1 ? undefined : process.argv[index + 1];
 }
 
+async function readStdin() {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 async function getToken() {
   if (process.argv.includes('--token-stdin')) {
-    return (await Bun.stdin.text()).trim();
+    return (await readStdin()).trim();
   }
 
   const argumentToken = getArgument('--token');

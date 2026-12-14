@@ -3,10 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "lint": "oxlint",
-    "check-types": "tsrs --noEmit"
-  },
   "exports": {
     "./web": "./src/web.ts"
   },
@@ -16,7 +12,6 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@portfolio/config": "workspace:*",
-    "tsrs": "catalog:"
+    "@portfolio/config": "workspace:*"
   }
 }
