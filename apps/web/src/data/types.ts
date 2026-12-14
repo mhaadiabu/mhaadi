@@ -34,4 +34,6 @@ export type Stack =
   | 'astro'
   | 'svelte'
   | 'hono'
-  | 'cloudflare-workers';
+  | 'cloudflare-workers'
+  | 'workos'
+  | 'better-auth';

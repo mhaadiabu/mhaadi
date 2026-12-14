@@ -35,4 +35,6 @@ export const iconLabels: Record<string, string> = {
   hono: 'Hono',
   'cloudflare-workers': 'Cloudflare Workers',
   electron: 'Electron',
+  workos: 'WorkOS',
+  'better-auth': 'Better Auth',
 };

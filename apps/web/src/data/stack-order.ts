@@ -46,6 +46,8 @@ const stackGroups = {
   redis: 'data',
   prisma: 'data',
   drizzle: 'data',
+  workos: 'data',
+  'better-auth': 'data',
 
   trpc: 'backend',
   hono: 'backend',
