@@ -1,3 +1,6 @@
 {
-  "extends": "@portfolio/config/tsconfig.base.json"
+  "extends": "@portfolio/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "bun"]
+  }
 }
