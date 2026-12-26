@@ -30,7 +30,7 @@ i wasn't doing any of this without agents, though. opus 4.5 dropped on november 
 
 there was nothing published either. no npm packages, no blog posts. i started mhaadi.dev on april 15 and spent four days on it: a 404 page, a projects page, a blog section, a footer, fonts, a theme toggle, a deploy to Cloudflare Workers. it wouldn't get its first post for another six weeks.
 
-april and may were the floor of the year: 84 and 82 contributions. i was deep in SchoolThing and i hadn't put anything out into the world. if you had told me in april that i would end the year with three packages, an SVG library and more than 1,700 agent sessions and threads behind me, i'd have asked what an agent session was. then may arrived, and three things showed up at once: a new laptop, a blog, and a library.
+april and may were the floor of the year: 84 and 82 contributions. i was deep in SchoolThing and i hadn't put anything out into the world. if you had told me in april that i would end the year with three packages, an SVG library and more than 1,700 agent sessions and threads behind me, i'd have asked what an agent session was.
 
 ## a blog, a library, and another laptop
 
