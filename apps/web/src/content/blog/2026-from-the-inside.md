@@ -80,7 +80,7 @@ on october 17, the same day 0.4.0 went out, Derrick merged the Solid, Angular an
 
 november was the month everything happened at once. on the 3rd Kenneth and i locked the Finora pitch, and on the 4th and 5th we presented it. the line was: "Tell Finora what to pay, by chat, email or voice. It prepares the payment. Nothing moves until you approve it with your fingerprint." i still think that's a good line. at one point while preparing, i wrote in the thread that i hated those timelines: they weren't based on any data and were mostly inaccurate. that might be the most honest thing to come out of pitch prep.
 
-we dropped out before the next stage. that's the honest version. Finora went on hold after that: school was picking up, Kenneth's work was busy, and there's a licence to sort out before it can go further.
+we dropped out before the next stage. Finora went on hold after that: school was picking up, Kenneth's work was busy, and there's a licence to sort out before it can go further.
 
 Mates, Kenneth's project, has Sammy (Samuel Agbenyo, who leads the Expo community in Ghana) and me in it with him. the repo work started on november 6. i focused on the Electron app: getting the desktop experience built first, then carrying that work into a web app by keeping the shared product UI and behavior together while adapting the platform-specific pieces for the browser. the landing page was part of that work too. on november 23 we picked Electron over Rune, and "Build Mates Electron App" became a 725-item thread. the first PRs went in that week.
 
