@@ -26,9 +26,9 @@ on december 27, while TaskThing was still taking shape, i started SchoolThing. i
 
 then the calendar turned and the pattern of the first four months set in. SchoolThing was the base layer. everything else went on top of it: TaskThing, a hospital management system for the clinic at my school, a multi-university exam system. from january onward i was also helping a friend with an analytics dashboard for his final-year project.
 
-there were no agents in any of this. i don't mean i chose not to use them. i mean the earliest agent log on my machine is from may 30, because that's when i started. so from january to april, every commit was typed, every error was mine, and every fix came from reading things until they made sense. no OpenCode, no T3 Code, no Codex. just me, docs, and a browser with too many tabs open.
+i wasn't doing any of this without agents, though. opus 4.5 dropped on november 24, 2025, and by december i was using agents. but the ai-generated code wasn't good enough for me to trust yet. a lot of it would have been better off written by hand, so i didn't use them much until 5.3 codex came out in february. 5.4 in march was the oh shit moment, and that's when i started to use them more. the logs on my machine only start on may 30, because that's when i set up OpenCode on the new laptop. before that, from january to april, most of the work was still mine: the commits were typed, the errors were mine, and the fixes came from reading things until they made sense. just me, docs, and a browser with too many tabs open.
 
-there was nothing published either. no npm packages, no blog posts. i started mhaadi.dev on april 15 and spent four days on it: a 404 page, a projects page, a blog section, a footer, fonts, a theme toggle, a deploy to Cloudflare Pages. it wouldn't get its first post for another six weeks.
+there was nothing published either. no npm packages, no blog posts. i started mhaadi.dev on april 15 and spent four days on it: a 404 page, a projects page, a blog section, a footer, fonts, a theme toggle, a deploy to Cloudflare Workers. it wouldn't get its first post for another six weeks.
 
 april and may were the floor of the year: 84 and 82 contributions. i was deep in SchoolThing and i hadn't put anything out into the world. if you had told me in april that i would end the year with three packages, an SVG library and more than 1,700 agent sessions and threads behind me, i'd have asked what an agent session was. then may arrived, and three things showed up at once: a new laptop, a blog, and a library.
 
@@ -42,13 +42,13 @@ the bigger thing that week was BetterSVG. i started it on may 24, five days befo
 
 then, on may 30, the blog went up. the first post was [hello](/blog/hello), a short note about wanting somewhere to dump my thoughts. i had built the site in april, but the first post waited until the end of may, which tells you something about how long i sit on things.
 
-the same day i recorded my first OpenCode session. the title was "Install T3-Code AppImage". i had no idea what i was doing. the first T3 Code thread came a day later, which is how the whole agent era of my life starts: not with a grand plan, but with an app i was trying to install and a desktop i wanted to try.
+the same day i recorded my first OpenCode session. the title was "Install T3-Code AppImage". i had no idea what i was doing. the first T3 Code thread came a day later. that's how the agent tooling on the new laptop starts: not with a grand plan, but with an app i was trying to install and a desktop i wanted to try.
 
 june was OpenCode all day: 292 sessions, then 250 in july. mostly UI bugs, mostly on free models with names like big-pickle, minimax-m3 and deepseek-v4-flash-free. SchoolThing took a lot of them, and so did BetterSVG. on june 10, 0.2.0 added React Native, Vue and Svelte adapters. on the 23rd and 25th, 0.2.2 and 0.2.3 followed (that's the whole `import.meta.glob` / Metro story, which lives in the build post).
 
 i also sent my first PR to Derrick's Navii repo on june 28. it got closed, and the second one merged on july 20 with Vue, Svelte and React Native SDKs. that was the start of the year's other big habit: working in other people's repos. there's a chapter for that later.
 
-Codex shows up in my logs for the first time on july 13. six days later, on july 19, i published my second post, [if it works, don't touch it](/blog/if-it-works-dont-touch-it), which is still the thing i'd point someone to if they asked what i think about breaking things on purpose.
+the Codex CLI shows up in my logs for the first time on july 13. six days later, on july 19, i published my second post, [if it works, don't touch it](/blog/if-it-works-dont-touch-it), which is still the thing i'd point someone to if they asked what i think about breaking things on purpose.
 
 by the end of july i had a blog, a library with four adapters, a desktop that didn't lag, and a new way of working that i didn't have a name for yet. on july 27, i started an internship at the Ministry of Defence. and august turned out to be a month of other people's problems.
 
