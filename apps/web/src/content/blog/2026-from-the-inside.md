@@ -46,7 +46,7 @@ the same day i recorded my first OpenCode session. the title was "Install T3-Cod
 
 june was OpenCode all day: 292 sessions, then 250 in july. mostly UI bugs, mostly on free models with names like big-pickle, minimax-m3 and deepseek-v4-flash-free. SchoolThing took a lot of them, and so did BetterSVG. on june 10, 0.2.0 added React Native, Vue and Svelte adapters. on the 23rd and 25th, 0.2.2 and 0.2.3 followed (that's the whole `import.meta.glob` / Metro story, which lives in the build post).
 
-i also sent my first PR to Derrick's Navii repo on june 28. it got closed, and the second one merged on july 20 with Vue, Svelte and React Native SDKs. that was the start of the year's other big habit: working in other people's repos. there's a chapter for that later.
+i also sent my first PR to Derrick's Navii repo on june 28. it got closed, and the second one merged on july 20 with Vue, Svelte and React Native SDKs. that was the start of the year's other big habit: working in other people's repos.
 
 the Codex CLI shows up in my logs for the first time on july 13. six days later, on july 19, i published my second post, [if it works, don't touch it](/blog/if-it-works-dont-touch-it), which is still the thing i'd point someone to if they asked what i think about breaking things on purpose.
 
@@ -56,7 +56,7 @@ by the end of july i had a blog, a library with four adapters, a desktop that di
 
 august and september were not about my things.
 
-i was interning at the Ministry of Defence's IT unit. i started on july 27, it was officially meant to end on august 28, and it ran through to september 4. i'll spare you the details of the internship itself. what matters for this story is that it overlapped with everything else in this chapter.
+i was interning at the Ministry of Defence's IT unit. i started on july 27, it was officially meant to end on august 28, and it ran through to september 4. i'll spare you the details of the internship itself. what matters is that it overlapped with everything else that was happening.
 
 on august 2, [Kenneth](https://x.com/okenneth2255) and i started Finora for the MTN MoMo Fintech Lab hackathon. the one-line version is that Finora is a financial OS client and an MCP for AI chatbots and agents. Kenneth and i went at it hard: 35 pull requests to the upstream repo in august alone. moving from npm to Bun, setting up Turborepo, migrating to NativeWind, swapping in LegendList, the AI model gateway, Gmail OAuth on a deployed worker, the landing page, the mobile composer. every week it was something.
 
@@ -80,15 +80,15 @@ on october 17, the same day 0.4.0 went out, Derrick merged the Solid, Angular an
 
 november was the month everything happened at once. on the 3rd Kenneth and i locked the Finora pitch, and on the 4th and 5th we presented it. the line was: "Tell Finora what to pay, by chat, email or voice. It prepares the payment. Nothing moves until you approve it with your fingerprint." i still think that's a good line. at one point while preparing, i wrote in the thread: "i hate 'timelines' like this. based on no data, mostly inaccurate." that might be the most honest thing to come out of pitch prep.
 
-we dropped out before the next stage. that's the honest version. Finora went on hold after that: school was picking up, Kenneth's work was busy, and there's a licence to sort out before it can go further. i'll come back to that at the end.
+we dropped out before the next stage. that's the honest version. Finora went on hold after that: school was picking up, Kenneth's work was busy, and there's a licence to sort out before it can go further.
 
-Mates, Kenneth's project, has Sammy (Samuel Agbenyo, who leads the Expo community in Ghana) and me in it with him. the repo work started on november 6. on november 23 we picked Electron over Rune, and "Build Mates Electron App" became a 725-item thread. the first PRs went in that week. the december surge gets its own paragraph later.
+Mates, Kenneth's project, has Sammy (Samuel Agbenyo, who leads the Expo community in Ghana) and me in it with him. the repo work started on november 6. on november 23 we picked Electron over Rune, and "Build Mates Electron App" became a 725-item thread. the first PRs went in that week.
 
 on november 12 i started chat, an AI chat app at [chat.mhaadi.dev](https://chat.mhaadi.dev). TanStack Start, Clerk, Convex, shadcn/ui, Cloudflare Workers AI with gpt-oss-20b, Cloudflare AI Gateway, Parallel search. before it was an app it was a 1,336-item thread called "Plan a Web AI Chat App". it got math rendering in december. november 12 was also my busiest day of the year on GitHub: 144 contributions. that was the day the "Benchmark SVG Optimization Tradeoffs" thread started too, which is the 3,405-item thread that became the benchmark story in my BetterSVG post.
 
 on november 21 i started ricing my desktop, which was the least productive and most satisfying thing i did all year. a Quickshell bar, a control center, a dock, a Spotlight, a notification center, a power menu, a clipboard history, a wallpaper picker, Hyprlock, Dolphin, btop, greetd. the thread is called "Rice My Setup" and it has 1,522 items. i kept going in december with Spotlight recents and translucent windows. the only deliverable was my own desktop, and honestly that's enough for me.
 
-on november 23 i published [how i built BetterSVG](/blog/how-i-built-bettersvg), the longest thing i've written and the closest i've come to documenting a library from the first commit to the benchmark mess. it ends with me holding off on 0.5.2, which gets resolved in the next chapter.
+on november 23 i published [how i built BetterSVG](/blog/how-i-built-bettersvg), the longest thing i've written and the closest i've come to documenting a library from the first commit to the benchmark mess. it ends with me holding off on 0.5.2.
 
 the same week i rebuilt my voice card, the skill that tells agents how to write like me. in my own words, the old one "doesn't feel like it was made to match my voice but to match my writing for one task or writeup", which is a very neat way of saying an agent will do exactly what you taught it to do. the new one is built on examples, and on telling agents what to do instead of what not to do. if you tell an agent to find you a black cat and then say "not a pink elephant", it now has a pink elephant in mind every step of the way. so i try to just say "black cat".
 
