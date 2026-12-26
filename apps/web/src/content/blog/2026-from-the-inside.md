@@ -90,9 +90,7 @@ on november 21 i started ricing my desktop, which was the least productive and m
 
 on november 23 i published [how i built BetterSVG](/blog/how-i-built-bettersvg), the longest thing i've written and the closest i've come to documenting a library from the first commit to the benchmark mess. it ends with me holding off on 0.5.2.
 
-the same week i rebuilt my voice card, the skill that tells agents how to write like me. in my own words, the old one "doesn't feel like it was made to match my voice but to match my writing for one task or writeup", which is a very neat way of saying an agent will do exactly what you taught it to do. the new one is built on examples, and on telling agents what to do instead of what not to do. if you tell an agent to find you a black cat and then say "not a pink elephant", it now has a pink elephant in mind every step of the way. so i try to just say "black cat".
-
-around the same time i rebuilt the landing page for emojipick, a Wayland emoji picker, in Astro. i had opinions: i didn't want the picker copying to the clipboard, i wanted it filling the selected input, and i didn't want it disabling itself the moment i picked one emoji ("i'll disable myself"). the PR went in on november 29 with playground modes.
+around the same time i rebuilt the landing page for emojipick, [Nii Commey](https://x.com/niicommey01)'s Wayland emoji picker, in Astro. i had opinions: i didn't want the picker copying to the clipboard, i wanted it filling the selected input, and i didn't want it disabling itself the moment i picked one emoji ("i'll disable myself"). the PR went in on november 29 with playground modes.
 
 and on november 26 i rewrote my GitHub profile README. i didn't know where else to put that, so it's going here. it lists BetterSVG, Thinking Orbs Native and Expojet, which is as good a summary of the year's public output as any.
 
@@ -164,7 +162,7 @@ what did i learn this year? a few things, in no particular order.
 
 the plans i made in january were not the year i got. almost nothing that defined 2026 was on a list: not BetterSVG, not the blog, not the laptop switch, not Finora, not Mates, not the design-system argument, not the Warcraft todo app. i said yes to a lot of things i didn't know how to do, and most of them worked out. i'd like to keep doing that. maybe with slightly more sleep.
 
-the agents got good, and i got pickier. both had to happen. i can have an agent write a feature in the time it takes me to get a glass of water now, but i still have to know what "good" looks like, and i still have to say no. taste is the part i can't hand off. the black cat rule applies to more than voice cards.
+the agents got good, and i got pickier. both had to happen. i can have an agent write a feature in the time it takes me to get a glass of water now, but i still have to know what "good" looks like, and i still have to say no. taste is the part i can't hand off.
 
 shipping is the visible part of the work, and it's the smallest part. the stuff i'm proudest of this year is mostly boring: a changelog that marks a version unreleased, a benchmark i reran because the first one gave me nothing, a PR that keeps an SDK on the installed adapter so a bug fix doesn't have to wait for a rebuild, a comment that says the base isn't neutral. nobody is going to star a repo for any of that. it's still the work.
 
