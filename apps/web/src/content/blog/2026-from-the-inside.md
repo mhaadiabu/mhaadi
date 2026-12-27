@@ -16,7 +16,7 @@ so this is the year from where i was standing. it starts in the last week of dec
 
 i finished december 2025 with 232 contributions on GitHub. 149 of them landed between the 23rd and the 31st. that stretch is where this whole year began.
 
-the feeling i remember is that i had to get better. not in a vague, new-year-resolution way. i had been writing software for a while and i still felt like i was borrowing the backend from other people. so i went back to the fundamentals with one goal: get comfortable with the core of backend and API work.
+the feeling i remember is that i had to get better. not in a vague, new-year-resolution way. i had been writing software for a while and i still felt like i was borrowing the backend from other people. so i went back to the fundamentals with one goal: get comfortable building backend features and APIs myself.
 
 the first thing i built was a todo app in JavaScript. the point wasn't the todo app. i wanted to understand state management and the React ideas underneath it. it broke in ways i couldn't figure out. that was frustrating, and it was also exactly the point. so i rebuilt it as [TaskThing](https://github.com/mhaadiabu/TaskThing), in TypeScript.
 
