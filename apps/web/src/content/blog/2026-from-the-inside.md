@@ -44,7 +44,7 @@ then, on may 30, the blog went up. the first post was [hello](/blog/hello), a sh
 
 the same day i recorded my first OpenCode session. the title was "Install T3-Code AppImage". i had no idea what i was doing. the first T3 Code thread came a day later. that's how the agent tooling on the new laptop starts: not with a grand plan, but with an app i was trying to install and a desktop i wanted to try.
 
-june was OpenCode all day: 292 sessions, then 250 in july. mostly UI bugs, mostly on free models with names like big-pickle, minimax-m3 and deepseek-v4-flash-free. SchoolThing took a lot of them, and so did BetterSVG. on june 10, 0.2.0 added React Native, Vue and Svelte adapters. on the 23rd and 25th, 0.2.2 and 0.2.3 followed (that's the whole `import.meta.glob` / Metro story, which lives in the build post).
+june was OpenCode all day: 292 sessions, then 250 in july. mostly UI bugs, across a mix of free and paid models, although mostly paid. SchoolThing took a lot of those sessions, and so did BetterSVG. on june 10, 0.2.0 added React Native, Vue and Svelte adapters. on the 23rd and 25th, 0.2.2 and 0.2.3 followed (that's the whole `import.meta.glob` / Metro story, which lives in the build post).
 
 i also sent my first PR to Derrick's Navii repo on june 28. it got closed, and the second one merged on july 20 with Vue, Svelte and React Native SDKs. that was the start of the year's other big habit: working in other people's repos.
 
