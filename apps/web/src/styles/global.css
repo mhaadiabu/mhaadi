@@ -85,6 +85,11 @@
   inherits: true;
   initial-value: oklch(0.48 0 0);
 }
+::selection {
+  color: var(--theme-bg);
+  background-color: var(--theme-primary);
+}
+
 :root {
   --duration-quick: 150ms;
   --duration-fast: 250ms;
