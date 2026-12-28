@@ -7,14 +7,6 @@ interface Props {
 
 const { revealIndex } = Astro.props;
 
-const levelClasses = {
-  0: 'bg-border/60',
-  1: 'bg-emerald-300 dark:bg-emerald-900',
-  2: 'bg-emerald-400 dark:bg-emerald-700',
-  3: 'bg-emerald-600 dark:bg-emerald-500',
-  4: 'bg-emerald-800 dark:bg-emerald-300',
-} as const;
-
 const formatter = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   month: 'short',
@@ -93,6 +85,7 @@ const monthLabels = contributions.weeks.reduce<
       <div
         class='grid grid-flow-col grid-cols-[repeat(53,0.625rem)] grid-rows-7 gap-1'
         data-contribution-graph
+        data-contribution-cells
         data-start={days[0].date}
         role='img'
         aria-label={`Daily contributions from ${formatter.format(firstDay)} to ${formatter.format(lastDay)}`}
@@ -113,14 +106,9 @@ const monthLabels = contributions.weeks.reduce<
       aria-label='Contribution intensity legend'
     >
       <span>less</span>
-      <div class='flex gap-1' aria-hidden='true'>
+      <div class='flex gap-1' data-contribution-cells aria-hidden='true'>
         {[0, 1, 2, 3, 4].map((level) => (
-          <span
-            class:list={[
-              levelClasses[level as keyof typeof levelClasses],
-              'size-2.5 rounded-[2px]',
-            ]}
-          />
+          <i data-l={level} />
         ))}
       </div>
       <span>more</span>
@@ -130,38 +118,38 @@ const monthLabels = contributions.weeks.reduce<
 
 <style>
   /* one attribute per cell instead of a class list: there are 366 of them */
-  [data-contribution-graph] :global(i) {
+  [data-contribution-cells] :global(i) {
     width: 0.625rem;
     height: 0.625rem;
     border-radius: 2px;
     user-select: none;
     background: var(--cell);
   }
-  [data-contribution-graph] :global([data-l='0']) {
+  [data-contribution-cells] :global([data-l='0']) {
     --cell: color-mix(in oklab, var(--theme-border) 60%, transparent);
   }
-  [data-contribution-graph] :global([data-l='1']) {
+  [data-contribution-cells] :global([data-l='1']) {
     --cell: var(--color-emerald-300);
   }
-  [data-contribution-graph] :global([data-l='2']) {
+  [data-contribution-cells] :global([data-l='2']) {
     --cell: var(--color-emerald-400);
   }
-  [data-contribution-graph] :global([data-l='3']) {
+  [data-contribution-cells] :global([data-l='3']) {
     --cell: var(--color-emerald-600);
   }
-  [data-contribution-graph] :global([data-l='4']) {
+  [data-contribution-cells] :global([data-l='4']) {
     --cell: var(--color-emerald-800);
   }
-  :global(.dark) [data-contribution-graph] :global([data-l='1']) {
+  :global(.dark) [data-contribution-cells] :global([data-l='1']) {
     --cell: var(--color-emerald-900);
   }
-  :global(.dark) [data-contribution-graph] :global([data-l='2']) {
+  :global(.dark) [data-contribution-cells] :global([data-l='2']) {
     --cell: var(--color-emerald-700);
   }
-  :global(.dark) [data-contribution-graph] :global([data-l='3']) {
+  :global(.dark) [data-contribution-cells] :global([data-l='3']) {
     --cell: var(--color-emerald-500);
   }
-  :global(.dark) [data-contribution-graph] :global([data-l='4']) {
+  :global(.dark) [data-contribution-cells] :global([data-l='4']) {
     --cell: var(--color-emerald-300);
   }
 </style>

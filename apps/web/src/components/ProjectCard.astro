@@ -50,7 +50,8 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         src={image}
         alt={title}
         layout='constrained'
-        widths={[320, 640, 1280]}
+        widths={[288, 640, 1280]}
+        quality={60}
         sizes='(min-width: 40rem) 9rem, calc(100vw - 2rem)'
         loading='lazy'
         fetchpriority='auto'
@@ -75,7 +76,8 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         src={image}
         alt={title}
         layout='constrained'
-        widths={[320, 640, 1280]}
+        widths={[288, 640, 1280]}
+        quality={60}
         sizes='(min-width: 40rem) 9rem, calc(100vw - 2rem)'
         loading='lazy'
         fetchpriority='auto'
@@ -85,164 +87,66 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   )}
 
   <script>
-    // fullscreen lightbox for project screenshots
-    // open/close morphs between thumbnail and lightbox via a same-page
-    // view transition; reduced motion or missing API falls back to instant.
-    function setupLightbox() {
-      let lightbox: HTMLElement | null = null;
-      let activeTrigger: HTMLElement | null = null;
+    // fullscreen lightbox for project screenshots. the native dialog brings the
+    // focus trap, escape key and focus return; opening and closing morph between
+    // thumbnail and lightbox via a same-page view transition.
+    document.addEventListener('click', async ({ target }) => {
+      const button = (target as Element).closest<HTMLElement>(
+        '[data-lightbox]',
+      );
+      if (!button || document.querySelector('.lightbox')) return;
 
-      const calmMotion = () =>
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        typeof document.startViewTransition !== 'function';
+      const thumb = button.querySelector('img')!;
+      const name = button.dataset.lightboxName!;
+      const calm =
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !document.startViewTransition;
 
-      const ensureLightbox = () => {
-        if (lightbox) return lightbox;
-        lightbox = document.createElement('div');
-        lightbox.className =
-          'fixed inset-0 z-50 hidden items-center justify-center bg-bg/90 p-4 backdrop-blur-sm';
-        lightbox.setAttribute('role', 'dialog');
-        lightbox.setAttribute('aria-modal', 'true');
-        lightbox.setAttribute('aria-label', 'Screenshot preview');
-        lightbox.setAttribute('aria-hidden', 'true');
-        lightbox.tabIndex = -1;
-        lightbox.innerHTML =
-          '<button type="button" data-lightbox-close class="text-primary hover:text-secondary absolute top-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-bg-secondary text-2xl leading-none transition-colors" aria-label="Close screenshot">&times;</button><img class="max-h-full w-auto max-w-full rounded-lg object-contain" />';
-        lightbox.addEventListener('click', (event) => {
-          const target = event.target as HTMLElement;
-          if (target === lightbox || target.closest('[data-lightbox-close]')) {
-            closeLightbox();
-          }
-        });
-        document.body.append(lightbox);
-        return lightbox;
-      };
+      const dialog = document.createElement('dialog');
+      dialog.className = 'lightbox';
+      dialog.ariaLabel = 'Screenshot preview';
+      dialog.innerHTML =
+        '<button type="button" aria-label="Close screenshot">&times;</button>';
+      const full = new Image();
+      full.alt = thumb.alt;
+      // srcset runs small to large; the lightbox wants the largest
+      full.src = thumb.srcset.split(', ').pop()!.split(' ')[0];
+      dialog.append(full);
+      document.body.append(dialog);
 
-      const lightboxImg = () => ensureLightbox().querySelector('img')!;
-
-      // wait for the full-size image (bounded) so the new snapshot isn't empty
-      const awaitFullImage = (img: HTMLImageElement) => {
-        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-        return Promise.race([
-          new Promise((resolve) => {
-            img.addEventListener('load', resolve, { once: true });
-            img.addEventListener('error', resolve, { once: true });
-          }),
-          new Promise((resolve) => window.setTimeout(resolve, 700)),
-        ]);
-      };
-
-      const setShotNames = (
-        trigger: HTMLElement | null,
-        name: string | null,
-      ) => {
-        const img = lightboxImg();
-        if (trigger) {
-          if (name) trigger.style.viewTransitionName = name;
-          else trigger.style.removeProperty('view-transition-name');
-        }
-        if (name) img.style.viewTransitionName = name;
-        else img.style.removeProperty('view-transition-name');
-      };
-
-      const openLightbox = (button: HTMLElement) => {
-        const box = ensureLightbox();
-        const img = button.querySelector('img');
-        if (!img) return;
-        const fullImg = lightboxImg();
-        // currentSrc is the thumbnail-sized variant; the lightbox wants the largest
-        const largest =
-          img.srcset
-            .split(',')
-            .map((entry) => entry.trim().split(/\s+/))
-            .sort(
-              (a, b) => parseInt(b[1] ?? '0', 10) - parseInt(a[1] ?? '0', 10),
-            )[0]?.[0] ?? img.src;
-        fullImg.src = largest;
-        fullImg.alt = img.alt;
-        activeTrigger = button;
-
-        const show = () => {
-          button.style.removeProperty('view-transition-name');
-          box.setAttribute('aria-hidden', 'false');
-          box.classList.replace('hidden', 'flex');
-          // lock page scroll while the modal is open
-          document.body.style.overflow = 'hidden';
-          box
-            .querySelector<HTMLButtonElement>('[data-lightbox-close]')
-            ?.focus();
-        };
-
-        const name = button.getAttribute('data-lightbox-name');
-        if (!name || calmMotion()) {
-          show();
-          return;
-        }
-        // name only the thumbnail until the transition starts: a display:none
-        // element with the same name still counts as a duplicate and kills
-        // the pair. the image takes the name over inside the update callback.
-        button.style.viewTransitionName = name;
-        void awaitFullImage(fullImg).then(() => {
-          document.startViewTransition(() => {
-            fullImg.style.viewTransitionName = name;
-            show();
-          });
-        });
-      };
-
-      const closeLightbox = () => {
-        const box = lightbox;
-        const trigger = activeTrigger;
-        if (!box || box.classList.contains('hidden')) return;
-
+      const close = async () => {
         const hide = () => {
-          // hand the name back to the thumbnail for the return flight
-          if (trigger) {
-            const name = trigger.getAttribute('data-lightbox-name');
-            if (name) trigger.style.viewTransitionName = name;
-          }
-          lightboxImg().style.removeProperty('view-transition-name');
-          box.setAttribute('aria-hidden', 'true');
-          box.classList.replace('flex', 'hidden');
-          document.body.style.overflow = '';
-          trigger?.focus();
-          activeTrigger = null;
+          dialog.close();
+          dialog.remove();
+          button.style.viewTransitionName = calm ? '' : name;
         };
-
-        if (calmMotion() || !trigger?.getAttribute('data-lightbox-name')) {
-          hide();
-          lightboxImg().removeAttribute('src');
-          setShotNames(trigger, null);
-          return;
-        }
-        const transition = document.startViewTransition(hide);
-        void transition.finished.finally(() => {
-          lightboxImg().removeAttribute('src');
-          setShotNames(trigger, null);
-        });
+        if (calm) return hide();
+        await document.startViewTransition(hide).finished;
+        button.style.viewTransitionName = '';
       };
-
-      document.addEventListener('click', (event) => {
-        const button = (event.target as HTMLElement).closest<HTMLElement>(
-          '[data-lightbox]',
-        );
-        if (!button) return;
-        openLightbox(button);
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        void close();
+      });
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== full) void close();
       });
 
-      document.addEventListener('keydown', (event) => {
-        if (!lightbox || lightbox.classList.contains('hidden')) return;
-        if (event.key === 'Escape') closeLightbox();
-        if (event.key === 'Tab') {
-          event.preventDefault();
-          lightbox
-            .querySelector<HTMLButtonElement>('[data-lightbox-close]')
-            ?.focus();
-        }
+      if (calm) return dialog.showModal();
+      // only one visible element may hold the name, so it moves from the
+      // thumbnail to the image inside the transition. wait for the image
+      // (bounded) so the new snapshot isn't empty.
+      button.style.viewTransitionName = name;
+      await Promise.race([
+        full.decode().catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, 700)),
+      ]);
+      document.startViewTransition(() => {
+        button.style.viewTransitionName = '';
+        full.style.viewTransitionName = name;
+        dialog.showModal();
       });
-    }
-
-    setupLightbox();
+    });
   </script>
 
   <div class='flex min-w-0 flex-1 flex-col gap-1.5'>
@@ -294,3 +198,42 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     </div>
   </div>
 </article>
+
+<style is:global>
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 1rem;
+    background: color-mix(in oklab, var(--theme-bg) 90%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox img {
+    max-height: 100%;
+    margin: 0;
+    border-radius: 0.625rem;
+  }
+  .lightbox button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 99px;
+    background: var(--theme-bg-secondary);
+    color: var(--theme-primary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  /* lock page scroll while the modal is open */
+  body:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+</style>
