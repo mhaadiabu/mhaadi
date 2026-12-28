@@ -2,70 +2,23 @@
 @import './typeset.css';
 @import './config/typeset.css';
 
-/* Each family is two files. `*-core` holds the characters the site actually
-   uses at the weights it uses (400-600), and is all a normal page downloads.
-   The full latin file sits behind it, so a character outside the core set
-   (é, ñ, €) still renders in Geist. Both declare the same weight range,
-   otherwise browsers treat them as unrelated faces and skip the fallback.
-   To rebuild a core file from the fontsource one:
-     fonttools varLib.instancer <latin.woff2> wght=400:600 -o core.ttf
-     pyftsubset core.ttf --flavor=woff2 --unicodes=<unicode-range below> */
-@font-face {
-  font-family: 'Geist Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 600;
-  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Geist Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 600;
-  src: url('../assets/fonts/geist-core.woff2') format('woff2-variations');
-  unicode-range:
-    U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019,
-    U+201C-201D, U+2022, U+2026;
-}
-@font-face {
-  font-family: 'Geist Mono Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 600;
-  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Geist Mono Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 600;
-  src: url('../assets/fonts/geist-mono-core.woff2') format('woff2-variations');
-  unicode-range:
-    U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019,
-    U+201C-201D, U+2022, U+2026;
-}
-
 .typeset-docs {
-  --typeset-font-body: 'Geist Variable', sans-serif;
-  --typeset-font-heading: 'Geist Variable', sans-serif;
-  --typeset-font-mono: 'Geist Mono Variable', monospace;
+  --typeset-font-body: var(--font-sans);
+  --typeset-font-heading: var(--font-sans);
+  --typeset-font-mono: var(--font-mono);
   --typeset-size: 16px;
   --typeset-leading: 1.75;
   --typeset-flow: 1em;
 }
+/* System fonts: nothing to download. The two trimmed Geist files alone were
+   24 KB, more than a whole page weighs now. Geist still wins if installed. */
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas,
+    monospace;
+}
 @theme inline {
-  --font-sans: 'Geist Variable', sans-serif;
-  --font-mono: 'Geist Mono Variable', monospace;
   --radius-lg: 0.625rem;
   --radius-md: 0.5rem;
   --default-transition-timing-function: var(--ease-smooth-out);

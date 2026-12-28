@@ -4,7 +4,6 @@ import Footer from '../components/Footer.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/site';
 import { transitionStyle } from '../utils/transitionStyle';
-import geistCore from '../assets/fonts/geist-core.woff2?url';
 import SVG from '@mhaadi/svg/astro';
 
 interface Props {
@@ -45,7 +44,7 @@ const morph = (name?: string) => (name ? transitionStyle(name) : undefined);
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <link rel='icon' type='image/png' sizes='96x96' href='/favicon.png' />
+    <link rel='icon' type='image/png' sizes='32x32' href='/favicon.png' />
     <link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png' />
     <meta name='generator' content={Astro.generator} />
     {description && <meta name='description' content={description} />}
@@ -65,19 +64,12 @@ const morph = (name?: string) => (name ? transitionStyle(name) : undefined);
     {description && <meta name='twitter:description' content={description} />}
     <meta name='twitter:image' content={ogImage} />
     <meta name='twitter:image:alt' content='Haadi' />
-    <link
-      rel='preload'
-      href={geistCore}
-      as='font'
-      type='font/woff2'
-      crossorigin
-    />
     <slot name='head' />
     <title>
       {`${title.charAt(0).toUpperCase()}${title.slice(1).toLowerCase()}`}
     </title>
 
-    <!-- Inline script to prevent flash of wrong theme -->
+    {/* Inline script to prevent flash of wrong theme */}
     <script is:inline>
       const theme =
         localStorage.getItem('theme') ||
@@ -103,8 +95,8 @@ const morph = (name?: string) => (name ? transitionStyle(name) : undefined);
       });
     </script>
 
-    <!-- Prerender internal links on hover so the click is instant. Browsers
-         without speculation rules ignore this and navigate normally. -->
+    {/* Prerender internal links on hover so the click is instant. Browsers
+         without speculation rules ignore this and navigate normally. */}
     <script
       is:inline
       type='speculationrules'
@@ -120,7 +112,7 @@ const morph = (name?: string) => (name ? transitionStyle(name) : undefined);
   </head>
   <body class='typeset typeset-docs w-full bg-bg text-secondary antialiased transition-colors duration-(--duration-fast)'>
     <div class='site-guard flex min-h-screen flex-col'>
-      <!-- Theme toggle -->
+      {/* Theme toggle */}
       <ThemeToggle />
       <main
         class:list={[
@@ -186,7 +178,7 @@ const morph = (name?: string) => (name ? transitionStyle(name) : undefined);
 
       {!hideFooter && <Footer />}
 
-      <!-- Scroll to top button -->
+      {/* Scroll to top button */}
       <button
         id='scroll-to-top'
         data-visible='false'

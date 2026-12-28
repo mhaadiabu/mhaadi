@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import svg from '@mhaadi/svg/astro/integration';
 import sitemap from '@astrojs/sitemap';
+import pruneCss from './integrations/prune-css';
 export default defineConfig({
   output: 'static',
   site: 'https://mhaadi.dev',
@@ -17,5 +18,5 @@ export default defineConfig({
       cssMinify: 'esbuild',
     },
   },
-  integrations: [sitemap(), svg({ dirs: ['src/icons'] })],
+  integrations: [sitemap(), svg({ dirs: ['src/icons'] }), pruneCss()],
 });
