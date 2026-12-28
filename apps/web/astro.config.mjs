@@ -3,11 +3,12 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import svg from '@mhaadi/svg/astro/integration';
 import sitemap from '@astrojs/sitemap';
+import pruneCss from './integrations/prune-css';
 export default defineConfig({
   output: 'static',
   site: 'https://mhaadi.dev',
-  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
-  build: { inlineStylesheets: 'auto' },
+  // one round trip to first paint: the css arrives with the html
+  build: { inlineStylesheets: 'always' },
   vite: {
     plugins: [tailwindcss()],
     build: {
@@ -17,5 +18,5 @@ export default defineConfig({
       cssMinify: 'esbuild',
     },
   },
-  integrations: [sitemap(), svg({ dirs: ['src/icons'] })],
+  integrations: [sitemap(), svg({ dirs: ['src/icons'] }), pruneCss()],
 });

@@ -1,6 +1,5 @@
 <button
   id='theme-toggle'
-  transition:persist='theme-toggle'
   type='button'
   class='fixed top-4 right-4 z-50 flex size-11 cursor-pointer items-center justify-center rounded-full border border-transparent text-muted transition-colors duration-[var(--duration-fast)] hover:text-primary'
   aria-label='Switch theme'
@@ -14,7 +13,7 @@
     fill='currentColor'
     viewBox='0 0 256 256'
   >
-    <path d='M120,40V32a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-8-8A8,8,0,0,0,50.34,61.66Zm0,116.68-8,8a8,8,0,0,0,11.32,11.32l8-8a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l8-8a8,8,0,0,0-11.32-11.32l-8,8A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l8,8a8,8,0,0,0,11.32-11.32ZM40,120H32a8,8,0,0,0,0,16h8a8,8,0,0,0,0-16Zm88,88a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,128,208Zm96-88h-8a8,8,0,0,0,0,16h8a8,8,0,0,0,0-16Z'></path>
+    <path d='M120 40v-8a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64 64 64 0 0 1 64 64m-16 0a48 48 0 1 0-48 48 48 48 0 0 0 48-48M58 70a8 8 0 0 0 12-12l-8-8a8 8 0 0 0-12 12Zm0 116-8 8a8 8 0 0 0 12 12l8-8a8 8 0 0 0-12-12M192 72l6-2 8-8a8 8 0 0 0-12-12l-8 8a8 8 0 0 0 6 14m6 114a8 8 0 0 0-12 12l8 8a8 8 0 0 0 12-12ZM40 120h-8a8 8 0 0 0 0 16h8a8 8 0 0 0 0-16m88 88a8 8 0 0 0-8 8v8a8 8 0 0 0 16 0v-8a8 8 0 0 0-8-8m96-88h-8a8 8 0 0 0 0 16h8a8 8 0 0 0 0-16'></path>
   </svg>
   <svg
     id='moon-icon'
@@ -25,15 +24,12 @@
     fill='currentColor'
     viewBox='0 0 256 256'
   >
-    <path d='M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z'></path>
+    <path d='M234 142a8 8 0 0 0-8-2A88 88 0 0 1 116 30a8 8 0 0 0-10-10 105 105 0 0 0-53 37 104 104 0 0 0 83 167 103 103 0 0 0 63-21 105 105 0 0 0 37-53 8 8 0 0 0-2-8m-45 48A88 88 0 0 1 66 67a89 89 0 0 1 31-26l-1 15a104 104 0 0 0 104 104l15-1a89 89 0 0 1-26 31'></path>
   </svg>
 </button>
 
 <script>
   function setupThemeToggle() {
-    if (document.documentElement.dataset.themeToggleReady) return;
-    document.documentElement.dataset.themeToggleReady = 'true';
-
     const toggle = document.getElementById('theme-toggle');
     const sunIcon = document.getElementById('sun-icon');
     const moonIcon = document.getElementById('moon-icon');
@@ -79,9 +75,9 @@
       updateIcons(theme);
     };
 
-    const applyStoredTheme = (documentRoot = document.documentElement) => {
+    const applyStoredTheme = () => {
       const theme = getTheme();
-      documentRoot.classList.toggle('dark', theme === 'dark');
+      document.documentElement.classList.toggle('dark', theme === 'dark');
       updateIcons(theme);
     };
 
@@ -151,8 +147,7 @@
       });
     };
 
-    const currentTheme = getTheme();
-    setTheme(currentTheme);
+    setTheme(getTheme());
     updateScrollState();
 
     toggle.addEventListener('click', (event) => {
@@ -171,8 +166,11 @@
       switchTheme();
     });
     window.addEventListener('scroll', updateScrollState, { passive: true });
-    document.addEventListener('astro:before-swap', (event) => {
-      applyStoredTheme(event.newDocument.documentElement);
+    // a prerendered page, or one restored from the back/forward cache, may have
+    // been built before the theme was last switched
+    document.addEventListener('prerenderingchange', applyStoredTheme);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) applyStoredTheme();
     });
   }
 

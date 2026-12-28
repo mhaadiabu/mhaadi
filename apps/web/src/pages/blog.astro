@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../utils/formatDate';
+import { transitionStyle } from '../utils/transitionStyle';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -19,13 +20,13 @@ const posts = (await getCollection('blog')).sort(
     {posts.map((post) => (
       <a
         href={`/blog/${post.id}`}
-        data-astro-prefetch
+        data-prerender
         class='flex w-full flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:px-6'
       >
         <div class='flex flex-col gap-0.5'>
           <span
             class='text-lg font-normal text-primary'
-            transition:name={`blog-title-${post.id}`}
+            style={transitionStyle(`blog-title-${post.id}`)}
           >
             {post.data.title}
           </span>
@@ -36,7 +37,7 @@ const posts = (await getCollection('blog')).sort(
         <time
           datetime={post.data.date.toISOString()}
           class='pt-1.5 font-mono text-sm whitespace-nowrap text-muted tabular-nums sm:pt-0'
-          transition:name={`blog-date-${post.id}`}
+          style={transitionStyle(`blog-date-${post.id}`)}
         >
           {formatDate(post.data.date)}
         </time>

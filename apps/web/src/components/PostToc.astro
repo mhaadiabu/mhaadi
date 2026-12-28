@@ -43,10 +43,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
 )}
 
 <script>
-  // one listener for the whole session; the toc node is replaced per navigation
-  if (!document.documentElement.dataset.postTocReady) {
-    document.documentElement.dataset.postTocReady = 'true';
-
+  if (document.querySelector('.post-toc')) {
     let frame = 0;
 
     const update = () => {
@@ -94,12 +91,11 @@ const sections = headings.filter((heading) => heading.depth === 2);
     // for an arc, not a straight line.
     const attachCard = () => {
       const toc = document.querySelector<HTMLElement>('.post-toc');
-      if (!toc || toc.dataset.cardReady) return;
+      if (!toc) return;
 
       const card = toc.querySelector<HTMLElement>('.post-toc-card');
       if (!card) return;
 
-      toc.dataset.cardReady = 'true';
       toc.dataset.open = 'false';
 
       // the script owns the open state from here on; CSS keeps :hover only as a
@@ -186,7 +182,6 @@ const sections = headings.filter((heading) => heading.depth === 2);
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
-    document.addEventListener('astro:page-load', boot);
     boot();
   }
 </script>

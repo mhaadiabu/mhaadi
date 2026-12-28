@@ -55,7 +55,7 @@ const time = readingTime(post.body ?? '');
       {previous && (
         <a
           href={`/blog/${previous.id}`}
-          data-astro-prefetch
+          data-prerender
           data-page-reveal
           class='group flex max-w-sm flex-col gap-1'
         >
@@ -75,7 +75,7 @@ const time = readingTime(post.body ?? '');
       {next && (
         <a
           href={`/blog/${next.id}`}
-          data-astro-prefetch
+          data-prerender
           data-page-reveal
           class='group flex max-w-sm flex-col items-end gap-1 text-right sm:ml-auto'
         >

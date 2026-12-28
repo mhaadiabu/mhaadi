@@ -7,10 +7,6 @@
 
 @layer components {
   .typeset {
-    --typeset-font-body: 'Geist Variable', sans-serif;
-    --typeset-font-heading: 'Geist Variable', sans-serif;
-    --typeset-font-mono: 'Geist Mono Variable', monospace;
-
     color: var(--color-secondary);
   }
 

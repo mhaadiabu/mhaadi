@@ -1,6 +1,9 @@
 /*
  * shadcn/typeset
  * https://ui.shadcn.com/docs/typeset.
+ *
+ * The upstream `.not-typeset` opt-out is removed: nothing here uses it, and it
+ * was repeated in every selector below.
  */
 
 @layer components {
@@ -37,15 +40,7 @@
     );
   }
 
-  .typeset
-    *:not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
-    ) {
+  .typeset * {
     /* Paragraphs. */
     &:where(p) {
       margin-block-start: var(--typeset-flow);
@@ -452,25 +447,8 @@
   }
 
   /* First child adds no space above. Last so it wins ties. */
-  .typeset
-    > :where(:first-child):not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
-    ),
-  .typeset
-    > :where(:first-child)
-    > :where(:first-child):not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
-    ),
+  .typeset > :where(:first-child),
+  .typeset > :where(:first-child) > :where(:first-child),
   .typeset
     :where(
       li > :first-child,
@@ -480,13 +458,6 @@
       dd > :first-child,
       figure > :first-child,
       figure > picture > img
-    ):not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
     ) {
     margin-block-start: 0;
   }

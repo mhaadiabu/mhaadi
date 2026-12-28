@@ -2,43 +2,23 @@
 @import './typeset.css';
 @import './config/typeset.css';
 
-/* latin-only variable fonts — single woff2 each, browser fetches only these */
-@font-face {
-  font-family: 'Geist Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Geist Mono Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
 .typeset-docs {
-  --typeset-font-body: 'Geist Variable', sans-serif;
-  --typeset-font-heading: 'Geist Variable', sans-serif;
-  --typeset-font-mono: 'Geist Mono Variable', monospace;
+  --typeset-font-body: var(--font-sans);
+  --typeset-font-heading: var(--font-sans);
+  --typeset-font-mono: var(--font-mono);
   --typeset-size: 16px;
   --typeset-leading: 1.75;
   --typeset-flow: 1em;
 }
+/* System fonts: nothing to download. The two trimmed Geist files alone were
+   24 KB, more than a whole page weighs now. Geist still wins if installed. */
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas,
+    monospace;
+}
 @theme inline {
-  --font-sans: 'Geist Variable', sans-serif;
-  --font-mono: 'Geist Mono Variable', monospace;
   --radius-lg: 0.625rem;
   --radius-md: 0.5rem;
   --default-transition-timing-function: var(--ease-smooth-out);
@@ -136,8 +116,16 @@
   }
 }
 
+/* page navigations animate natively, without a client-side router */
 @view-transition {
   navigation: auto;
+}
+
+/* blog titles and dates morph between the list and the post */
+::view-transition-old(.post-meta),
+::view-transition-new(.post-meta) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 /* theme wipe owns the root animation; the default crossfade would double it */
