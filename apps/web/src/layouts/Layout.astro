@@ -3,8 +3,8 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/site';
-import { ClientRouter } from 'astro:transitions';
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import { transitionStyle } from '../utils/transitionStyle';
+import geistCore from '../assets/fonts/geist-core.woff2?url';
 import SVG from '@mhaadi/svg/astro';
 
 interface Props {
@@ -37,6 +37,7 @@ const {
 const isHomepage = Astro.url.pathname === '/';
 const showBackButton = !isHomepage && !centered;
 const ogImage = new URL('/og-image.png', site.url);
+const morph = (name?: string) => (name ? transitionStyle(name) : undefined);
 ---
 
 <!doctype html>
@@ -44,7 +45,7 @@ const ogImage = new URL('/og-image.png', site.url);
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <link rel='icon' type='image/png' sizes='512x512' href='/favicon.png' />
+    <link rel='icon' type='image/png' sizes='96x96' href='/favicon.png' />
     <link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png' />
     <meta name='generator' content={Astro.generator} />
     {description && <meta name='description' content={description} />}
@@ -64,10 +65,9 @@ const ogImage = new URL('/og-image.png', site.url);
     {description && <meta name='twitter:description' content={description} />}
     <meta name='twitter:image' content={ogImage} />
     <meta name='twitter:image:alt' content='Haadi' />
-    <ClientRouter />
     <link
       rel='preload'
-      href={geistLatin}
+      href={geistCore}
       as='font'
       type='font/woff2'
       crossorigin
@@ -85,7 +85,38 @@ const ogImage = new URL('/og-image.png', site.url);
           ? 'dark'
           : 'light');
       document.documentElement.classList.toggle('dark', theme === 'dark');
+
+      // going back plays the page transition in reverse
+      addEventListener('pagereveal', (event) => {
+        const { navigationType, entry, from } =
+          window.navigation?.activation ?? {};
+        if (
+          event.viewTransition &&
+          navigationType === 'traverse' &&
+          from &&
+          entry.index < from.index
+        ) {
+          document.documentElement.dataset.astroTransition = 'back';
+        } else {
+          delete document.documentElement.dataset.astroTransition;
+        }
+      });
     </script>
+
+    <!-- Prerender internal links on hover so the click is instant. Browsers
+         without speculation rules ignore this and navigate normally. -->
+    <script
+      is:inline
+      type='speculationrules'
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            where: { selector_matches: 'a[data-prerender]' },
+            eagerness: 'moderate',
+          },
+        ],
+      })}
+    />
   </head>
   <body class='typeset typeset-docs w-full bg-bg text-secondary antialiased transition-colors duration-(--duration-fast)'>
     <div class='site-guard flex min-h-screen flex-col'>
@@ -107,7 +138,7 @@ const ogImage = new URL('/og-image.png', site.url);
               <a
                 href={backTo}
                 data-history-back
-                data-astro-prefetch
+                data-prerender
                 class='link-underline group w-fit self-start text-muted hover:text-primary'
               >
                 {!isHomepage && (
@@ -121,12 +152,12 @@ const ogImage = new URL('/og-image.png', site.url);
                   </span>
                 )}
               </a>
-              <h1 transition:name={titleTransitionName}>{title}</h1>
+              <h1 style={morph(titleTransitionName)}>{title}</h1>
               {date && (
                 <time
                   class='font-mono text-sm text-secondary'
                   datetime={dateTime}
-                  transition:name={dateTransitionName}
+                  style={morph(dateTransitionName)}
                 >
                   {date}
                 </time>
@@ -158,7 +189,6 @@ const ogImage = new URL('/og-image.png', site.url);
       <!-- Scroll to top button -->
       <button
         id='scroll-to-top'
-        transition:persist='scroll-to-top'
         data-visible='false'
         class='fixed right-6 bottom-6 flex size-11 cursor-pointer items-center justify-center rounded-full bg-bg-secondary p-0 text-muted hover:text-primary'
         aria-label='Scroll to top'
@@ -201,9 +231,6 @@ const ogImage = new URL('/og-image.png', site.url);
 
 <script>
   function setupScrollToTop() {
-    if (document.documentElement.dataset.scrollToTopReady) return;
-    document.documentElement.dataset.scrollToTopReady = 'true';
-
     const btn = document.getElementById('scroll-to-top');
     if (!btn) return;
 
@@ -213,7 +240,6 @@ const ogImage = new URL('/og-image.png', site.url);
     const desktopQuery = window.matchMedia('(min-width: 64rem)');
     let lastScrollY = window.scrollY;
     let postNavVisible = false;
-    let postNavObserver: IntersectionObserver | undefined;
 
     const setVisible = (visible: boolean) => {
       btn.dataset.visible = String(visible);
@@ -237,20 +263,13 @@ const ogImage = new URL('/og-image.png', site.url);
       lastScrollY = scrollY;
     };
 
-    // the nav node is replaced on every client-side navigation, so re-observe
-    const observePostNav = () => {
-      postNavObserver?.disconnect();
-      postNavVisible = false;
-
-      const postNav = document.querySelector('.post-nav');
-      if (!postNav) return;
-
-      postNavObserver = new IntersectionObserver(([entry]) => {
+    const postNav = document.querySelector('.post-nav');
+    if (postNav) {
+      new IntersectionObserver(([entry]) => {
         postNavVisible = entry.isIntersecting;
         toggleVisibility(true);
-      });
-      postNavObserver.observe(postNav);
-    };
+      }).observe(postNav);
+    }
 
     window.addEventListener('scroll', () => toggleVisibility(), {
       passive: true,
@@ -261,14 +280,6 @@ const ogImage = new URL('/og-image.png', site.url);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // the button persists across client-side navigation, so re-derive its
-    // state once the new page has restored its scroll position
-    document.addEventListener('astro:page-load', () => {
-      lastScrollY = window.scrollY;
-      observePostNav();
-      setVisible(window.scrollY > 300);
-    });
-    observePostNav();
     setVisible(window.scrollY > 300);
   }
 
@@ -351,9 +362,6 @@ const ogImage = new URL('/og-image.png', site.url);
 
 <script>
   function setupSiteTooltip() {
-    if (document.documentElement.dataset.siteTooltipReady) return;
-    document.documentElement.dataset.siteTooltipReady = 'true';
-
     let activeTrigger: HTMLElement | null = null;
 
     const getTooltip = () =>
@@ -446,6 +454,7 @@ const ogImage = new URL('/og-image.png', site.url);
       const trigger = getTrigger(event.target);
       const relatedTarget = event.relatedTarget;
       if (
+        trigger &&
         trigger === activeTrigger &&
         !(relatedTarget instanceof Node && trigger.contains(relatedTarget)) &&
         !getTrigger(relatedTarget)
@@ -462,7 +471,6 @@ const ogImage = new URL('/og-image.png', site.url);
   }
 
   setupSiteTooltip();
-  document.addEventListener('astro:page-load', setupSiteTooltip);
 </script>
 
 <script>
@@ -503,5 +511,4 @@ const ogImage = new URL('/og-image.png', site.url);
   }
 
   setupHistoryBack();
-  document.addEventListener('astro:page-load', setupHistoryBack);
 </script>

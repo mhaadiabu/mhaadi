@@ -11,6 +11,7 @@ import { featuredProjects } from '../data/projects';
 import { featuredPackages } from '../data/packages';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../utils/formatDate';
+import { transitionStyle } from '../utils/transitionStyle';
 
 const blogPosts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -81,7 +82,7 @@ const reveal = {
         </a>
         <a
           href='/blog'
-          data-astro-prefetch
+          data-prerender
           class='link-underline inline-flex items-center gap-1 text-sm text-secondary hover:text-primary'
         >
           read the blog
@@ -122,7 +123,7 @@ const reveal = {
       >
         <a
           href='/projects'
-          data-astro-prefetch
+          data-prerender
           class='group mt-3 flex w-full items-center gap-1.5 px-4 py-3 text-sm text-muted hover:text-primary sm:px-6'
         >
           <span class='link-underline'>view all work</span>
@@ -151,13 +152,13 @@ const reveal = {
         {blogPosts.map((post) => (
           <a
             href={`/blog/${post.id}`}
-            data-astro-prefetch
+            data-prerender
             class='flex w-full flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:px-6'
           >
             <div class='flex flex-col gap-0.5'>
               <span
                 class='text-lg font-normal text-primary'
-                transition:name={`blog-title-${post.id}`}
+                style={transitionStyle(`blog-title-${post.id}`)}
               >
                 {post.data.title}
               </span>
@@ -168,7 +169,7 @@ const reveal = {
             <time
               datetime={post.data.date.toISOString()}
               class='pt-1.5 font-mono text-sm whitespace-nowrap text-muted tabular-nums sm:pt-0'
-              transition:name={`blog-date-${post.id}`}
+              style={transitionStyle(`blog-date-${post.id}`)}
             >
               {formatDate(post.data.date)}
             </time>
@@ -177,7 +178,7 @@ const reveal = {
       </div>
       <a
         href='/blog'
-        data-astro-prefetch
+        data-prerender
         data-page-reveal
         style={`--page-reveal-index: ${reveal.writesMore}`}
         class='link-underline group mx-4 mt-3 inline-flex w-fit items-center gap-1.5 text-sm text-muted hover:text-primary sm:mx-6'

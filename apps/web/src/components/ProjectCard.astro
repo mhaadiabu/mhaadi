@@ -51,7 +51,7 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         alt={title}
         layout='constrained'
         widths={[320, 640, 1280]}
-        sizes='(min-width: 48rem) 640px, 100vw'
+        sizes='(min-width: 40rem) 9rem, calc(100vw - 2rem)'
         loading='lazy'
         fetchpriority='auto'
         class='w-full rounded-none object-cover blur-sm'
@@ -76,7 +76,7 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         alt={title}
         layout='constrained'
         widths={[320, 640, 1280]}
-        sizes='(min-width: 48rem) 640px, 100vw'
+        sizes='(min-width: 40rem) 9rem, calc(100vw - 2rem)'
         loading='lazy'
         fetchpriority='auto'
         class='w-full rounded-none object-cover opacity-80 transition-opacity duration-[var(--duration-very-slow)] ease-[var(--ease-out)] group-hover/lightbox:opacity-100 group-hover/project:opacity-100'
@@ -86,14 +86,9 @@ const shotName = `shot-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
   <script>
     // fullscreen lightbox for project screenshots
-    // delegated so buttons keep working after view-transition DOM swaps.
     // open/close morphs between thumbnail and lightbox via a same-page
     // view transition; reduced motion or missing API falls back to instant.
     function setupLightbox() {
-      // guarded: the script re-runs after client-side navigation, so only
-      // the first instance wires up the delegated listeners.
-      if (document.documentElement.dataset.lightboxReady) return;
-      document.documentElement.dataset.lightboxReady = 'true';
       let lightbox: HTMLElement | null = null;
       let activeTrigger: HTMLElement | null = null;
 

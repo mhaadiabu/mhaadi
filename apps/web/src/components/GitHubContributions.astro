@@ -30,10 +30,16 @@ const parseDate = (date: string) => {
   return new Date(Date.UTC(year, month - 1, day));
 };
 
-const formatContributions = (count: number) =>
-  `${count} contribution${count === 1 ? '' : 's'}`;
-
 const days = contributions.weeks.flat();
+const firstDay = parseDate(days[0].date);
+const lastDay = parseDate(days[days.length - 1].date);
+
+// tooltips work out each cell's date from its position, so a gap in the data
+// would mislabel every day after it
+days.forEach((day, index) => {
+  if (parseDate(day.date).getTime() !== firstDay.getTime() + index * 86400000)
+    throw new Error(`github-contributions.json skips a day before ${day.date}`);
+});
 const monthLabels = contributions.weeks.reduce<
   Array<{ name: string; column: number }>
 >((labels, week, index) => {
@@ -87,24 +93,13 @@ const monthLabels = contributions.weeks.reduce<
       <div
         class='grid grid-flow-col grid-cols-[repeat(53,0.625rem)] grid-rows-7 gap-1'
         data-contribution-graph
-        role='group'
-        aria-label='Daily contribution activity'
-      >
-        {days.map((day) => {
-          const label = `${formatContributions(day.count)} on ${formatter.format(parseDate(day.date))}`;
-          return (
-            <span
-              class:list={[
-                levelClasses[day.level],
-                'size-2.5 rounded-[2px] select-none',
-              ]}
-              data-tooltip={label}
-              role='img'
-              aria-label={label}
-            />
-          );
-        })}
-      </div>
+        data-start={days[0].date}
+        role='img'
+        aria-label={`Daily contributions from ${formatter.format(firstDay)} to ${formatter.format(lastDay)}`}
+        set:html={days
+          .map(({ count, level }) => `<i data-l=${level} data-c=${count}></i>`)
+          .join('')}
+      />
     </div>
   </div>
 
@@ -133,7 +128,74 @@ const monthLabels = contributions.weeks.reduce<
   </figcaption>
 </figure>
 
+<style>
+  /* one attribute per cell instead of a class list: there are 366 of them */
+  [data-contribution-graph] :global(i) {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 2px;
+    user-select: none;
+    background: var(--cell);
+  }
+  [data-contribution-graph] :global([data-l='0']) {
+    --cell: color-mix(in oklab, var(--theme-border) 60%, transparent);
+  }
+  [data-contribution-graph] :global([data-l='1']) {
+    --cell: var(--color-emerald-300);
+  }
+  [data-contribution-graph] :global([data-l='2']) {
+    --cell: var(--color-emerald-400);
+  }
+  [data-contribution-graph] :global([data-l='3']) {
+    --cell: var(--color-emerald-600);
+  }
+  [data-contribution-graph] :global([data-l='4']) {
+    --cell: var(--color-emerald-800);
+  }
+  :global(.dark) [data-contribution-graph] :global([data-l='1']) {
+    --cell: var(--color-emerald-900);
+  }
+  :global(.dark) [data-contribution-graph] :global([data-l='2']) {
+    --cell: var(--color-emerald-700);
+  }
+  :global(.dark) [data-contribution-graph] :global([data-l='3']) {
+    --cell: var(--color-emerald-500);
+  }
+  :global(.dark) [data-contribution-graph] :global([data-l='4']) {
+    --cell: var(--color-emerald-300);
+  }
+</style>
+
 <script>
+  // labels a cell the first time it's hovered, just before the event bubbles
+  // up to the site tooltip
+  function setupContributionTooltips() {
+    const graph = document.querySelector<HTMLElement>(
+      '[data-contribution-graph]',
+    );
+    if (!graph) return;
+
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      day: 'numeric',
+      month: 'short',
+      timeZone: 'UTC',
+      year: 'numeric',
+    });
+
+    graph.addEventListener('pointerover', ({ target }) => {
+      if (!(target instanceof HTMLElement) || target === graph) return;
+      if (target.dataset.tooltip) return;
+
+      const date = new Date(`${graph.dataset.start}T00:00:00Z`);
+      const index = Array.prototype.indexOf.call(graph.children, target);
+      date.setUTCDate(date.getUTCDate() + index);
+      const count = target.dataset.c;
+      target.dataset.tooltip = `${count} contribution${count === '1' ? '' : 's'} on ${formatter.format(date)}`;
+    });
+  }
+
+  setupContributionTooltips();
+
   function setupContributionScroll() {
     const scrollRegion = document.querySelector<HTMLElement>(
       '[data-contribution-scroll]',
@@ -149,5 +211,4 @@ const monthLabels = contributions.weeks.reduce<
   }
 
   setupContributionScroll();
-  document.addEventListener('astro:page-load', setupContributionScroll);
 </script>
