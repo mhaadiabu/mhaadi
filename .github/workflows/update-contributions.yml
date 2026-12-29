@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-contributions
@@ -62,11 +63,34 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Commit and push snapshot
+      - name: Create or update contribution snapshot PR
         if: steps.contributions.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          branch='automation/update-contributions'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --force-create "$branch"
           git add apps/web/src/data/github-contributions.json
           git commit -m 'chore(data): update GitHub contributions'
-          git push
+          remote_sha=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          git push --force-with-lease="refs/heads/$branch:$remote_sha" origin "HEAD:refs/heads/$branch"
+
+          pr_state=$(gh pr view "$branch" --json state --jq .state 2>/dev/null || true)
+          if [ "$pr_state" = 'OPEN' ]; then
+            echo 'Updated the existing contribution snapshot PR.'
+          elif [ "$pr_state" = 'CLOSED' ]; then
+            merged_at=$(gh pr view "$branch" --json mergedAt --jq .mergedAt)
+            if [ "$merged_at" = 'null' ]; then
+              gh pr reopen "$branch"
+            else
+              gh pr create --base main --head "$branch" \
+                --title 'chore(data): update GitHub contributions' \
+                --body 'Refresh the generated GitHub contributions snapshot.'
+            fi
+          else
+            gh pr create --base main --head "$branch" \
+              --title 'chore(data): update GitHub contributions' \
+              --body 'Refresh the generated GitHub contributions snapshot.'
+          fi
